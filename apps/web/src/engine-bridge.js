@@ -64,6 +64,15 @@ function toEngineCase(item) {
       requerimento: item.client?.requerimento || '',
       cpf: item.client?.cpf || '',
       nit: item.client?.nit || '',
+      endereco: item.client?.endereco || '',
+      complemento: item.client?.complemento || '',
+      sexo: item.client?.sexo === 'F' || item.client?.sexo === 'M' ? item.client.sexo : undefined,
+      mae: item.client?.mae || '',
+      beneficio: item.client?.beneficio || '',
+      aps: item.client?.aps || '',
+      rg: item.client?.rg || '',
+      ctps: item.client?.ctps || '',
+      observacao: item.client?.observacao || '',
     },
     jobs: (item.jobs || [])
       .filter((j) => j.start && j.end)
@@ -74,7 +83,7 @@ function toEngineCase(item) {
         start: j.start,
         end: j.end,
         factor: parseFactor(j.factor),
-        especial: false,
+        especial: !!(j.especial || j.exposicao),
       })),
     salaries: (item.salaries || [])
       .map((s, i) => {

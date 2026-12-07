@@ -21,15 +21,44 @@ test('cria caso com nome obrigatório', () => {
 
 test('CRUD vínculos/salários e round-trip JSON', () => {
   let c = createCase({ nome: 'João' });
-  c = addJob(c, { employer: 'Empresa A', start: '2000-01-01', end: '2010-12-31', factor: 1 });
+  c = {
+    ...c,
+    client: { ...c.client, sexo: 'M', complemento: 'Apto 1', observacao: 'Obs' },
+    tempoOptions: {
+      ...c.tempoOptions!,
+      tipoContagem: 'especial-25',
+      fator8595: true,
+    },
+  };
+  c = addJob(c, {
+    employer: 'Empresa A',
+    cargo: 'Operador',
+    start: '2000-01-01',
+    end: '2010-12-31',
+    factor: 1,
+    especial: true,
+  });
   c = addSalary(c, { competence: '2010-01', value: 2000 });
   const raw = exportCaseJson(c);
   const restored = importCaseJson(raw);
   assert.equal(restored.client.nome, 'João');
+  assert.equal(restored.client.sexo, 'M');
+  assert.equal(restored.client.complemento, 'Apto 1');
+  assert.equal(restored.tempoOptions?.tipoContagem, 'especial-25');
+  assert.equal(restored.tempoOptions?.fator8595, true);
   assert.equal(restored.jobs.length, 1);
+  assert.equal(restored.jobs[0].cargo, 'Operador');
+  assert.equal(restored.jobs[0].especial, true);
   assert.equal(restored.salaries.length, 1);
   const afterRemove = removeJob(restored, restored.jobs[0].id);
   assert.equal(afterRemove.jobs.length, 0);
+});
+
+test('createCase inclui defaults de tempoOptions', () => {
+  const c = createCase({ nome: 'Ana' });
+  assert.equal(c.tempoOptions?.tipoContagem, 'comum-transicao');
+  assert.equal(c.tempoOptions?.minimoProporcionalHomem, 30);
+  assert.equal(c.tempoOptions?.minimoIntegralMulher, 30);
 });
 
 test('CNIS preview exige confirmação', () => {

@@ -6,8 +6,57 @@ export interface ClientData {
   nit?: string;
   requerimento?: string;
   endereco?: string;
+  complemento?: string;
+  beneficio?: string;
+  aps?: string;
+  rg?: string;
+  ctps?: string;
+  observacao?: string;
   sexo?: 'M' | 'F';
 }
+
+export type TempoTipoContagem =
+  | 'comum-transicao'
+  | 'especial-25'
+  | 'especial-20'
+  | 'especial-15'
+  | 'lc142-33-28'
+  | 'lc142-29-24'
+  | 'lc142-25-20';
+
+export type TempoConcomitanciaPreferencia = 'especial' | 'normal' | 'lancamento';
+
+export type TempoOrdemExibicao = 'datas' | 'lancamento';
+
+export interface TempoOptions {
+  tipoContagem: TempoTipoContagem;
+  minimoProporcionalHomem: number;
+  minimoProporcionalMulher: number;
+  minimoIntegralHomem: number;
+  minimoIntegralMulher: number;
+  concomitanciaPreferencia: TempoConcomitanciaPreferencia;
+  exibirFormaConcomitantes: boolean;
+  exibicaoCompletaDemonstrativo: boolean;
+  ordemExibicao: TempoOrdemExibicao;
+  exibirOrdemDatasPlanilha: boolean;
+  fator8595: boolean;
+  professor: boolean;
+}
+
+export const DEFAULT_TEMPO_OPTIONS: TempoOptions = {
+  tipoContagem: 'comum-transicao',
+  minimoProporcionalHomem: 30,
+  minimoProporcionalMulher: 25,
+  minimoIntegralHomem: 35,
+  minimoIntegralMulher: 30,
+  concomitanciaPreferencia: 'especial',
+  exibirFormaConcomitantes: false,
+  exibicaoCompletaDemonstrativo: false,
+  ordemExibicao: 'datas',
+  exibirOrdemDatasPlanilha: true,
+  fator8595: false,
+  professor: false,
+};
 
 export interface JobLink {
   id: string;
@@ -35,6 +84,7 @@ export interface CaseRecord {
   jobs: JobLink[];
   salaries: SalaryEntry[];
   modalities: string[];
+  tempoOptions?: TempoOptions;
   createdAt: string;
   updatedAt: string;
   schemaVersion: number;
@@ -67,6 +117,7 @@ export function createCase(input: { nome: string; title?: string }): CaseRecord 
     jobs: [],
     salaries: [],
     modalities: [],
+    tempoOptions: { ...DEFAULT_TEMPO_OPTIONS },
     createdAt: ts,
     updatedAt: ts,
     schemaVersion: 1,
@@ -154,6 +205,9 @@ export function importCaseJson(raw: string): CaseRecord {
     jobs: parsed.jobs ?? [],
     salaries: parsed.salaries ?? [],
     modalities: parsed.modalities ?? [],
+    tempoOptions: parsed.tempoOptions
+      ? { ...DEFAULT_TEMPO_OPTIONS, ...parsed.tempoOptions }
+      : { ...DEFAULT_TEMPO_OPTIONS },
     schemaVersion: parsed.schemaVersion ?? 1,
   };
 }
