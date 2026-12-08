@@ -61,6 +61,27 @@ test('createCase inclui defaults de tempoOptions', () => {
   assert.equal(c.tempoOptions?.minimoIntegralMulher, 30);
 });
 
+test('createCase e round-trip incluem rmiOptions', () => {
+  let c = createCase({ nome: 'RMI' });
+  assert.equal(c.rmiOptions?.aliquota, '0,31');
+  assert.equal(c.rmiOptions?.dataInicialCalculo, '1994-07-01');
+  assert.equal(c.rmiOptions?.tabelaSobrevida, 'ambos');
+  c = {
+    ...c,
+    rmiOptions: {
+      ...c.rmiOptions!,
+      especie: 'Aposentadoria Especial',
+      contribuicaoAtual: { anos: 35, meses: 0, dias: 0 },
+      fieldInclude: { ...c.rmiOptions!.fieldInclude, rg: false },
+    },
+  };
+  const restored = importCaseJson(exportCaseJson(c));
+  assert.equal(restored.rmiOptions?.especie, 'Aposentadoria Especial');
+  assert.equal(restored.rmiOptions?.contribuicaoAtual.anos, 35);
+  assert.equal(restored.rmiOptions?.fieldInclude.rg, false);
+  assert.equal(restored.rmiOptions?.aliquota, '0,31');
+});
+
 test('CNIS preview exige confirmação', () => {
   const c = createCase({ nome: 'Ana' });
   const preview = previewCnisJson(
