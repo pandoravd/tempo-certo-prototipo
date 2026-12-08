@@ -58,6 +58,92 @@ export const DEFAULT_TEMPO_OPTIONS: TempoOptions = {
   professor: false,
 };
 
+export interface RmiYmd {
+  anos: number;
+  meses: number;
+  dias: number;
+}
+
+export interface RmiFieldInclude {
+  nome: boolean;
+  endereco: boolean;
+  complemento: boolean;
+  nit: boolean;
+  beneficio: boolean;
+  aps: boolean;
+  rg: boolean;
+  ctps: boolean;
+  cpf: boolean;
+  observacao: boolean;
+}
+
+export interface RmiOptions {
+  especie: string;
+  filiadoRgps1999: boolean;
+  dataFinalCalculo: string;
+  aliquota: string;
+  aplicarFator8595: boolean;
+  salariosAntigosTodos: boolean;
+  salariosAntigosSeMenos60: boolean;
+  dataInicialCalculo: string;
+  usarDataMinimoDivisor: boolean;
+  demonstrarSalariosAntigos: boolean;
+  usarMeusIndices: boolean;
+  usarMeusTetos: boolean;
+  tabelaSobrevida: 'ambos' | 'homens';
+  naoAplicarFatorPrevidenciario: boolean;
+  naoAplicarMinimoDivisor: boolean;
+  naoAplicarRegra80: boolean;
+  naoAplicarIndicesNegativos: boolean;
+  contribuicaoAtual: RmiYmd;
+  pedagio: RmiYmd;
+  lei9876: RmiYmd;
+  ec20: RmiYmd;
+  desconsiderarCarencia: boolean;
+  desconsiderarIdadeMinima: boolean;
+  fieldInclude: RmiFieldInclude;
+}
+
+const emptyYmd = (): RmiYmd => ({ anos: 0, meses: 0, dias: 0 });
+
+export const DEFAULT_RMI_OPTIONS: RmiOptions = {
+  especie: 'Aposentadoria por Tempo de Contribuição',
+  filiadoRgps1999: false,
+  dataFinalCalculo: '',
+  aliquota: '0,31',
+  aplicarFator8595: false,
+  salariosAntigosTodos: false,
+  salariosAntigosSeMenos60: false,
+  dataInicialCalculo: '1994-07-01',
+  usarDataMinimoDivisor: false,
+  demonstrarSalariosAntigos: false,
+  usarMeusIndices: false,
+  usarMeusTetos: false,
+  tabelaSobrevida: 'ambos',
+  naoAplicarFatorPrevidenciario: false,
+  naoAplicarMinimoDivisor: false,
+  naoAplicarRegra80: false,
+  naoAplicarIndicesNegativos: false,
+  contribuicaoAtual: emptyYmd(),
+  pedagio: emptyYmd(),
+  lei9876: emptyYmd(),
+  ec20: emptyYmd(),
+  desconsiderarCarencia: false,
+  desconsiderarIdadeMinima: false,
+  fieldInclude: {
+    nome: true,
+    endereco: true,
+    complemento: true,
+    nit: true,
+    beneficio: true,
+    aps: true,
+    rg: true,
+    ctps: true,
+    cpf: true,
+    observacao: true,
+  },
+};
+
 export interface JobLink {
   id: string;
   employer: string;
@@ -85,6 +171,7 @@ export interface CaseRecord {
   salaries: SalaryEntry[];
   modalities: string[];
   tempoOptions?: TempoOptions;
+  rmiOptions?: RmiOptions;
   createdAt: string;
   updatedAt: string;
   schemaVersion: number;
@@ -118,6 +205,14 @@ export function createCase(input: { nome: string; title?: string }): CaseRecord 
     salaries: [],
     modalities: [],
     tempoOptions: { ...DEFAULT_TEMPO_OPTIONS },
+    rmiOptions: {
+      ...DEFAULT_RMI_OPTIONS,
+      contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual },
+      pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio },
+      lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876 },
+      ec20: { ...DEFAULT_RMI_OPTIONS.ec20 },
+      fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude },
+    },
     createdAt: ts,
     updatedAt: ts,
     schemaVersion: 1,
@@ -208,6 +303,24 @@ export function importCaseJson(raw: string): CaseRecord {
     tempoOptions: parsed.tempoOptions
       ? { ...DEFAULT_TEMPO_OPTIONS, ...parsed.tempoOptions }
       : { ...DEFAULT_TEMPO_OPTIONS },
+    rmiOptions: parsed.rmiOptions
+      ? {
+          ...DEFAULT_RMI_OPTIONS,
+          ...parsed.rmiOptions,
+          contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual, ...parsed.rmiOptions.contribuicaoAtual },
+          pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio, ...parsed.rmiOptions.pedagio },
+          lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876, ...parsed.rmiOptions.lei9876 },
+          ec20: { ...DEFAULT_RMI_OPTIONS.ec20, ...parsed.rmiOptions.ec20 },
+          fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude, ...parsed.rmiOptions.fieldInclude },
+        }
+      : {
+          ...DEFAULT_RMI_OPTIONS,
+          contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual },
+          pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio },
+          lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876 },
+          ec20: { ...DEFAULT_RMI_OPTIONS.ec20 },
+          fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude },
+        },
     schemaVersion: parsed.schemaVersion ?? 1,
   };
 }
