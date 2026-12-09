@@ -3,3 +3,6 @@ node_modules/
 *.log
 .DS_Store
 apps/desktop/src-tauri/target/
+*.bak
+*.bak-*
+*.pdf
