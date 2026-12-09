@@ -14,16 +14,121 @@
 .modal-backdrop{position:fixed;inset:0;background:#11192391;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}.modal{width:min(880px,100%);max-height:94vh;min-height:470px;display:flex;flex-direction:column;background:white;border:1px solid #d1d6dc;border-radius:14px;box-shadow:0 25px 90px #0005;overflow:hidden}.modal-heading{padding:16px 21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}.modal-heading h2{font-size:19px;margin:0}.modal-heading .icon-btn{padding:6px}.wizard-steps{display:grid;grid-template-columns:repeat(4,1fr);background:#f4f6f8;border-bottom:1px solid #e1e5e9;padding:9px 15px;gap:4px}.step{border:0;background:transparent;color:#7b838d;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:650;border-radius:7px;padding:9px 4px}.step .n{width:25px;height:25px;border-radius:50%;background:#dfe4ea;color:#424d57;display:grid;place-items:center}.step.active{background:var(--orange-light);color:var(--orange-dark)}.step.active .n{background:var(--orange);color:white}.step.done{color:#39734c}.step.done .n{background:#def1e2;color:#347543}.modal-body{padding:22px;overflow:auto;flex:1}.modal-footer{padding:13px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fcfcfd}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.input-group{display:flex;flex-direction:column;gap:6px;min-width:0}.input-group.wide{grid-column:span 3}.input-group.half{grid-column:span 2}.input-group label{font-size:12px;font-weight:650;color:#444b55}.input-group input,.input-group textarea,.input-group select,.editable-table input{width:100%;min-width:0;background:#fff;border:1px solid #cdd3d9;border-radius:6px;padding:10px;font-size:13px;color:#20252b}.input-group textarea{min-height:76px;resize:vertical}.form-intro{margin:0 0 18px;color:#66717c;font-size:13px;line-height:1.55}.modal-table{margin:16px 0;overflow:auto;border:1px solid #d8dde2;border-radius:8px}.editable-table{width:100%;min-width:600px}.editable-table th{font-size:12px;padding:9px}.editable-table td{padding:5px}.editable-table input{padding:7px 8px;border:1px solid transparent;background:transparent}.editable-table input:hover,.editable-table input:focus{border-color:#ffc095;background:#fff}.editable-table .icon-btn{padding:6px;color:#bb5945}.modal-actions{display:flex;gap:9px;flex-wrap:wrap}.form-hint{font-size:12px;color:#6a727d;padding:12px;background:#f7f8fa;border-radius:8px;margin:12px 0;line-height:1.5}.check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check-option{display:flex;align-items:flex-start;gap:9px;border:1px solid #e0e4e8;border-radius:9px;padding:12px;font-size:12px;line-height:1.35;cursor:pointer}.check-option:has(input:checked){border-color:#ffb170;background:#fff3ea}.check-option input{accent-color:var(--orange)}.toast{position:fixed;z-index:90;bottom:23px;right:24px;background:#2b2f35;color:white;border-radius:10px;box-shadow:0 12px 40px #0003;padding:14px 19px;max-width:410px;line-height:1.45;font-size:13px;opacity:0;transform:translateY(15px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.drawer-section{padding:18px;border:1px solid var(--line);border-radius:11px;margin:12px 0;background:#fff}.drawer-section h3{margin:0 0 10px;font-size:15px}.drawer-section p{font-size:13px;color:#66707a;line-height:1.6}.wide-table{width:100%;overflow:auto}.wide-table table{min-width:850px}.action-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.info-block{padding:17px;background:#f7f9fa;border:1px solid var(--line);border-radius:9px}.info-block h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px}.info-block h3 svg{color:var(--orange)}.info-block p{color:#606975;font-size:13px;line-height:1.6}.input-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 @media(max-width:1180px){.sidebar{width:225px}.dashboard-body{padding:23px}.main-grid{grid-template-columns:1fr 300px}.quick-grid{grid-template-columns:1.5fr 1fr 1fr}.quick-title{font-size:17px}.quick-action.primary .quick-title{font-size:22px}.doc-shell{grid-template-columns:200px minmax(0,1fr)}}
 @media(max-width:920px){.sidebar{width:70px;padding:12px 8px}.brand{justify-content:center;margin:9px 0 21px}.brand .name,.brand .sub,.nav .nav-label,.side-bottom{display:none}.brand .app-icon{width:42px;height:42px}.nav button{justify-content:center;padding:12px}.nav svg{width:23px;height:23px}.dashboard-body{padding:18px}.main-grid{grid-template-columns:1fr}.aside-col{display:grid;grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr 1fr}.quick-action.primary{grid-column:span 2}.doc-shell{grid-template-columns:155px minmax(0,1fr)}.doc-wrapper{padding:12px}.form-grid,.check-list{grid-template-columns:1fr 1fr}.input-group.wide{grid-column:span 2}.input-group.half{grid-column:span 2}}
-@media(max-width:650px){.sidebar{width:53px;padding:9px 4px}.sidebar .brand .app-icon{width:33px;height:33px;font-size:21px}.dashboard-body{padding:15px}.page-head h1{font-size:22px}.page-head p{font-size:13px}.search{min-width:150px}.quick-grid,.metrics,.bottom-grid,.aside-col{grid-template-columns:1fr}.quick-action.primary{grid-column:span 1}.main-grid{gap:12px}.card-head h2{font-size:17px}.doc-shell{grid-template-columns:118px minmax(0,1fr)}.doc-item{font-size:10px;padding:8px 4px}.doc-wrapper{padding:9px}.doc-paper{min-width:630px}.modal{max-height:100vh;min-height:0}.modal-body{padding:14px}.form-grid,.check-list{grid-template-columns:1fr}.input-group.wide,.input-group.half{grid-column:auto}.step{font-size:0}.step .n{font-size:12px}.ribbon button{min-width:60px}.result-dock{min-height:135px}}
-@media print{body,#app{background:white!important;box-shadow:none!important}.winbar,.classic-menu,.ribbon,.formatbar,.doc-list,.result-dock,.statusbar,.sidebar,.dashboard-body,.modal-backdrop,.toast{display:none!important}.workspace,.doc-shell,.doc-wrapper{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;overflow:visible!important}.doc-paper{font-size:11px!important;max-width:none!important}.doc-subheading{-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc-grid th,.doc-grid tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:650px){
+html,body{overflow-x:hidden}
+.winbar{height:auto;min-height:39px;flex-wrap:wrap;padding:8px 12px;gap:8px;font-size:13px}
+.dashboard-shell{min-height:calc(100dvh - 39px);flex-direction:column}
+.sidebar{width:100%;flex-direction:row;align-items:center;padding:8px 10px;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.brand{margin:0;flex-shrink:0}
+.brand .name,.brand .sub,.nav .nav-label,.side-bottom{display:none}
+.sidebar .brand .app-icon{width:36px;height:36px;font-size:18px}
+.nav{flex-direction:row;gap:4px;overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch}
+.nav button{width:auto;min-width:44px;min-height:44px;justify-content:center;padding:10px;gap:0}
+.nav svg{width:22px;height:22px}
+.dashboard-body{padding:14px 12px 20px}
+.page-head{gap:12px;padding-bottom:14px}
+.page-head h1{font-size:22px}
+.page-head p{font-size:13px}
+.search{min-width:0;max-width:none;width:100%;flex:1 1 100%;margin-left:0;padding:10px 12px}
+.quick-grid,.metrics,.bottom-grid,.aside-col,.main-grid{grid-template-columns:1fr}
+.quick-action.primary{grid-column:span 1}
+.main-grid{gap:12px}
+.card-head h2{font-size:17px}
+.workspace{height:calc(100dvh - 39px);min-height:0}
+.classic-menu{height:auto;min-height:44px;padding:0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.classic-menu button{min-height:44px;padding:10px 12px;font-size:13px}
+.ribbon{min-height:0;align-items:center;padding:6px 8px;gap:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ribbon button{min-width:72px;min-height:44px;padding:8px 10px;font-size:11px}
+.formatbar{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.doc-shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.doc-list{border-right:0;border-bottom:1px solid #cfd5dc;max-height:140px;padding:6px 8px}
+.doc-item{font-size:12px;padding:12px 10px;min-height:44px}
+.doc-wrapper{padding:10px;overflow:auto;-webkit-overflow-scrolling:touch}
+.doc-paper{min-width:0;min-height:0}
+.wide-table,.modal-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.result-dock{min-height:110px;max-height:28vh}
+.statusbar{flex-wrap:wrap;min-height:28px;padding:6px 10px;gap:6px}
+.form-grid,.check-list{grid-template-columns:1fr}
+.input-group.wide,.input-group.half{grid-column:auto}
+.wizard-steps{padding:8px 10px;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.step{font-size:0;padding:8px 2px;min-height:44px}
+.step .n{font-size:12px;width:28px;height:28px}
+.check-option{padding:14px 12px;min-height:44px}
+.check-option input{width:18px;height:18px;flex-shrink:0}
+.modal-actions{gap:8px}
+.modal-actions button,.input-row button{min-height:44px}
+.tempo-period-form{grid-template-columns:1fr}
+.tempo-minmax{grid-template-columns:1fr}
+.rmi-calc-grid{grid-template-columns:1fr}
+.rmi-ymd .input-group{width:calc(33.33% - 6px);min-width:72px}
+.rmi-field-row{flex-wrap:wrap;align-items:center}
+.modal-backdrop{padding:0;align-items:stretch;justify-content:stretch}
+.modal,.tempo-modal,.rmi-modal{width:100%;max-width:100%;max-height:100dvh;height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+.modal-heading{padding:14px 16px}
+.modal-heading h2{font-size:16px;line-height:1.3}
+.modal-body{padding:14px 14px 18px;-webkit-overflow-scrolling:touch}
+.modal-footer{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;gap:10px;position:sticky;bottom:0;z-index:2}
+.modal-footer .input-row{flex-wrap:wrap}
+.modal-footer button{min-height:44px}
+}
+
+/* Mobile/tablet workspace chrome: replace classic ribbon with modern nav */
+.mobile-topbar,.mobile-drawer,.mobile-bottom-nav,.mobile-scrim{display:none}
+@media(max-width:920px){
+#app:has(.mobile-topbar)>.winbar,.classic-menu,.ribbon{display:none!important}
+#app:has(.mobile-topbar) .workspace{height:100dvh;min-height:0;padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+.mobile-topbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#121417;color:#fff;flex-shrink:0;min-height:56px;position:sticky;top:0;z-index:20;border-bottom:1px solid #2a2e34;backdrop-filter:saturate(1.2) blur(8px)}
+.mobile-topbar .burger,.mobile-topbar .more-btn{border:0;background:#ffffff14;color:#fff;border-radius:14px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0;font-size:18px}
+.mobile-topbar .burger:hover,.mobile-topbar .more-btn:hover,.mobile-topbar .burger:active,.mobile-topbar .more-btn:active{background:#ffffff24}
+.mobile-topbar .title{flex:1;min-width:0;font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mobile-topbar .calc-btn{border:0;background:linear-gradient(115deg,#ff7b00,#ee5e00);color:#fff;border-radius:14px;min-height:44px;padding:0 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 18px #ee5e0040}
+.mobile-topbar .calc-btn svg{width:18px;height:18px;color:#fff;stroke:#fff}
+.mobile-scrim{display:block;position:fixed;inset:0;background:#0b101888;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s ease;backdrop-filter:blur(2px)}
+.mobile-scrim.open{opacity:1;pointer-events:auto}
+.mobile-drawer{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:linear-gradient(180deg,#171a1e 0%,#121417 100%);color:#fff;z-index:45;transform:translateX(-105%);transition:transform .22s ease;box-shadow:16px 0 48px #0007;padding:12px 10px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.mobile-drawer.open{transform:translateX(0)}
+.mobile-drawer .drawer-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:6px 6px 14px;border-bottom:1px solid #ffffff14}
+.mobile-drawer .drawer-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.mobile-drawer .drawer-brand .app-icon{width:36px;height:36px;font-size:16px;border-radius:10px}
+.mobile-drawer .drawer-brand .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.mobile-drawer .drawer-brand strong{font-size:15px;letter-spacing:-.2px}
+.mobile-drawer .drawer-brand small{font-size:11px;color:#9aa3ad;font-weight:500}
+.mobile-drawer .drawer-close{border:0;background:#ffffff12;color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:16px;flex-shrink:0}
+.mobile-drawer .group-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b949e;margin:14px 10px 4px}
+.mobile-drawer button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#f3f5f7;text-align:left;border-radius:12px;padding:11px 12px;min-height:46px;font-size:14px;font-weight:600}
+.mobile-drawer button:hover{background:#ffffff10}
+.mobile-drawer button.is-editing,.mobile-drawer button:active{background:#e9670a}
+.mobile-drawer button svg{width:20px;height:20px;color:var(--orange)}
+.mobile-bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(251,252,253,.96);border-top:1px solid #e2e6ea;padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));position:fixed;left:0;right:0;bottom:0;z-index:25;backdrop-filter:blur(10px);box-shadow:0 -8px 24px #1219230d;max-width:1900px;margin:0 auto}
+.mobile-bottom-nav button{border:0;background:transparent;color:#5a6570;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 2px;border-radius:12px;font-size:10px;font-weight:700}
+.mobile-bottom-nav button svg{width:20px;height:20px;color:#7a8692}
+.mobile-bottom-nav button:hover,.mobile-bottom-nav button:focus-visible,.mobile-bottom-nav button:active{background:#fff5ee;color:var(--orange-dark)}
+.mobile-bottom-nav button:hover svg,.mobile-bottom-nav button:focus-visible svg,.mobile-bottom-nav button:active svg{color:var(--orange)}
+.doc-shell{padding-bottom:4px}
+.doc-list{max-height:96px;padding:4px 8px}
+.doc-list h4{margin:4px 6px}
+.result-dock{min-height:0;max-height:22vh}
+.result-dock .dock-title{padding:6px 12px;font-size:11px}
+.result-dock .dock-buttons{flex-wrap:wrap;padding:6px 10px;gap:6px}
+.result-dock .dock-buttons [data-action="run-calc"]{display:none}
+.statusbar{display:none}
+.toast{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px;left:12px;max-width:none}
+}
+
+@media print{body,#app{background:white!important;box-shadow:none!important}.winbar,.classic-menu,.ribbon,.formatbar,.doc-list,.result-dock,.statusbar,.sidebar,.dashboard-body,.modal-backdrop,.toast,.mobile-topbar,.mobile-drawer,.mobile-bottom-nav,.mobile-scrim{display:none!important}.workspace,.doc-shell,.doc-wrapper{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;overflow:visible!important}.doc-paper{font-size:11px!important;max-width:none!important}.doc-subheading{-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc-grid th,.doc-grid tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 
 /* Navegação clássica: início no menu superior e faixa recolhível. */
 .classic-menu{overflow-x:auto;overflow-y:hidden}
 .classic-menu .menu-spacer{flex:1 0 8px;margin-left:0}
-.classic-menu .ribbon-toggle{margin-left:auto;position:sticky;right:0;z-index:2;background:#2d3035;box-shadow:-10px 0 12px #2d3035;display:flex;align-items:center;gap:8px;font-weight:650;flex-shrink:0;border-left:1px solid #545961;padding:7px 12px}
+.classic-menu .ribbon-toggle{margin-left:auto;position:sticky;right:0;z-index:2;background:#2d3035;box-shadow:-10px 0 12px #2d3035;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650;flex-shrink:0;border-left:1px solid #545961;padding:7px 12px;min-height:34px}
 .classic-menu .ribbon-toggle:hover{background:#45494f}
-.classic-menu .toggle-chevron{font-size:21px;font-weight:700;line-height:12px;color:#ffa562}
+.classic-menu .ribbon-toggle-label{white-space:nowrap}
+.classic-menu .toggle-chevron{font-size:18px;font-weight:700;line-height:1;color:#ffa562}
+@media(max-width:1100px){
+.classic-menu .ribbon-toggle{padding:7px 10px;min-width:40px}
+.classic-menu .ribbon-toggle-label{display:none}
+}
 
 /* Editor contextual: oculto no modo de visualização; aparece ao clicar em Editar. */
 .classic-menu button.is-editing{background:#e9670a;color:white}
@@ -72,7 +177,7 @@
 
 /* Assistente Tempo de Contribuição */
 .tempo-modal{width:min(920px,100%)}.tempo-radio-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}.tempo-radio-list label{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;padding:8px 10px;border:1px solid #e4e8ec;border-radius:8px;cursor:pointer}.tempo-radio-list label:has(input:checked){border-color:#ffb170;background:#fff3ea}.tempo-radio-list input{accent-color:var(--orange);margin-top:2px}.tempo-group{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:#fafbfc}.tempo-group h3{margin:0 0 10px;font-size:14px}.tempo-minmax{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tempo-period-form{display:grid;grid-template-columns:1.2fr 1fr .9fr .9fr .55fr auto;gap:8px;align-items:end;margin-bottom:12px}.tempo-period-form .input-group label{font-size:11px}.tempo-period-form .check-inline{display:flex;align-items:center;gap:6px;font-size:12px;padding-bottom:10px;white-space:nowrap}.tempo-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-@media(max-width:720px){.tempo-period-form{grid-template-columns:1fr 1fr}.tempo-minmax{grid-template-columns:1fr}}
+@media(max-width:720px){.tempo-period-form{grid-template-columns:1fr}.tempo-minmax{grid-template-columns:1fr}.tempo-period-form .check-inline{white-space:normal}}
 
 /* Assistente RMI Lei 9.876 */
 .rmi-modal{width:min(960px,100%)}.rmi-field-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}.rmi-field-row .chk{flex:0 0 auto;padding-bottom:10px}.rmi-field-row .input-group{flex:1}.rmi-ymd{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.rmi-ymd .input-group{width:90px}.rmi-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}.rmi-tabs button{border:0;background:transparent;padding:10px 14px;font-weight:650;color:#73808b;border-bottom:2px solid transparent}.rmi-tabs button.active{color:var(--orange-dark);border-bottom-color:var(--orange)}.rmi-side-actions{display:flex;flex-direction:column;gap:8px;min-width:180px}.rmi-calc-grid{display:grid;grid-template-columns:1fr auto;gap:16px}.rmi-hint{font-size:11px;color:#6a727d;line-height:1.4;margin-top:4px}
@@ -171,7 +276,7 @@ return {items:[a,b],activeId:a.id}}
 let stored;try{stored=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 let data=stored&&Array.isArray(stored.items)?stored:initial();
 (data.items||[]).forEach(ensureCaseDefaults);
-let ui={route:'dashboard',modal:null,step:0,tempoStep:0,rmiStep:0,rmiTab:'calc',tempoDraft:{employer:'',cargo:'',start:'',end:'',factor:'1,00',exposicao:false},selectedId:data.activeId||data.items[0]?.id,search:'',font:'Arial',fontSize:12,dock:'table',sort:'recent',salaryPaste:'',previewMode:'',modalView:'',editMode:false,ribbonCollapsed:(()=>{try{return localStorage.getItem('tempo-certo-ribbon-v4')==='collapsed'}catch(e){return false}})()};
+let ui={route:'dashboard',modal:null,step:0,tempoStep:0,rmiStep:0,rmiTab:'calc',tempoDraft:{employer:'',cargo:'',start:'',end:'',factor:'1,00',exposicao:false},selectedId:data.activeId||data.items[0]?.id,search:'',font:'Arial',fontSize:12,dock:'table',sort:'recent',salaryPaste:'',previewMode:'',modalView:'',editMode:false,mobileMenuOpen:false,ribbonCollapsed:(()=>{try{return localStorage.getItem('tempo-certo-ribbon-v4')==='collapsed'}catch(e){return false}})()};
 function hasTempoModality(it){return !!(it&&(it.modalities||[]).includes(TEMPO_MODALITY))}
 function hasRmiModality(it){return !!(it&&(it.modalities||[]).includes(RMI_MODALITY))}
 function openTempoWizard(){const it=current();if(!it)return;ensureCaseDefaults(it);ui.tempoStep=0;ui.tempoDraft={employer:'',cargo:'',start:'',end:'',factor:'1,00',exposicao:false};ui.historyClientSnapshot=JSON.parse(JSON.stringify(it.client||{}));ui.modal='tempo-wizard';ui.route='workspace';render()}
@@ -204,7 +309,31 @@ if(ui.route==='videos'||ui.route==='help')out+=`<div class="info-grid"><div clas
 if(ui.route==='settings')out+=`<div class="info-grid"><div class="info-block"><h3>${ic('save')} Armazenamento</h3><p>${data.items.length} registros locais neste navegador. Exporte arquivos antes de limpar o histórico.</p>${button('export-json','Exportar trabalho atual','download','small')}${button('recovery','Ver backups','folder','small')}</div><div class="info-block"><h3>${ic('shield')} Licenciamento</h3><p>Área reservada para integrar a assinatura anual e a transferência de licenças entre computadores.</p>${button('show-info','Informações','info','small')}</div><div class="info-block"><h3>${ic('print')} Impressão</h3><p>O navegador pode imprimir a área central do demonstrativo ou salvar como PDF.</p>${button('print','Testar impressão','print','small')}</div><div class="info-block"><h3>${ic('monitor')} Aparência</h3><p>Paleta aprovada: branco, laranja e cinza-escuro. A área de cálculos mantém sua organização clássica.</p></div></div>`;
 return out+`<div class="demo-banner">Estes recursos são representações visuais para orientar o desenvolvimento. A integração técnica depende do programa original.</div>`}
 function dashShell(){return `${appTitle()}<div class="dashboard-shell">${sideNav()}<main class="dashboard-body">${ui.route==='dashboard'?dashboard():ui.route==='list'?listPage():utilityPage()}</main></div>`}
-function workspace(){const it=current();if(!it){ui.route='dashboard';return dashShell()}const toolbar=[['new','Novo','file'],['run-calc','Calcular','calculator'],['choose-mode','Modalidade','plus'],['recovery','A. Backup','database'],['choose-open','Abrir','folder'],['export-json','Salvar','save'],['print','Imprimir','print'],['route-settings','Configurar','settings'],['go-home','Fechar','x']];const subbar=[['route-videos','Vídeos Demonstrativos','play'],['updates','Atualizar Tabelas','refresh'],['updates','Atualizar Software','upload']];return `${appTitle()}<div class="workspace"><div class="classic-menu">${[['go-dashboard','Início'],['new','Novo'],['toggle-text-editor','Editar'],['edit-wizard','Histórico'],['license','Exibir'],['updates','Atualizações'],['about','Sobre'],['route-help','Ajuda'],['route-settings','Configurações'],['route-examples','Exemplos'],['route-tools','Extras']].map(([a,l])=>`<button data-action="${a}" class="${a==='toggle-text-editor'&&ui.editMode?'is-editing':''}">${l}</button>`).join('')}<span class="menu-spacer"></span><button class="ribbon-toggle" type="button" data-action="toggle-ribbon" aria-controls="toolbarRibbon" aria-expanded="${!ui.ribbonCollapsed}" title="${ui.ribbonCollapsed?'Expandir faixa de opções':'Recolher faixa de opções'}">${ui.ribbonCollapsed?'Mostrar faixa de opções':'Ocultar faixa de opções'} <span class="toggle-chevron" aria-hidden="true">${ui.ribbonCollapsed?'⌄':'⌃'}</span></button></div>${ui.ribbonCollapsed?'':`<div id="toolbarRibbon" class="ribbon">${toolbar.map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}<span class="separator"></span>${subbar.map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}</div>`}${ui.editMode?`<div class="editor-toolbar" role="toolbar" aria-label="Formatação do relatório"><select class="font-picker" id="editorFont" aria-label="Fonte do texto"><option value="Arial" ${ui.font==='Arial'?'selected':''}>Arial</option><option value="Calibri" ${ui.font==='Calibri'?'selected':''}>Calibri</option><option value="Georgia" ${ui.font==='Georgia'?'selected':''}>Georgia</option><option value="Times New Roman" ${ui.font==='Times New Roman'?'selected':''}>Times New Roman</option></select><select id="editorSize" aria-label="Tamanho da fonte">${[8,9,10,11,12,13,14,16,18,20,24,28].map(n=>`<option value="${n}" ${n===ui.fontSize?'selected':''}>${n}px</option>`).join('')}</select><span class="edit-divider"></span><button type="button" class="text-tool strong" data-action="text-bold" title="Negrito (Ctrl+B)">N</button><button type="button" class="text-tool emphasis" data-action="text-italic" title="Itálico (Ctrl+I)">I</button><button type="button" class="text-tool underlined" data-action="text-underline" title="Sublinhado (Ctrl+U)">S</button><span class="edit-divider"></span><button type="button" class="text-tool" data-action="text-left" title="Alinhar à esquerda">${ic('list')}</button><button type="button" class="text-tool" data-action="text-center" title="Centralizar">≡</button><button type="button" class="text-tool" data-action="text-right" title="Alinhar à direita">☰</button><span class="edit-divider"></span><button type="button" id="undoEditBtn" class="text-tool undo-tool" data-action="undo-report" title="Desfazer a última edição (Ctrl+Z)" ${!canUndoReport()?'disabled':''}>${ic('back')} Desfazer</button><button type="button" id="redoEditBtn" class="text-tool undo-tool" data-action="redo-report" title="Refazer a edição desfeita (Ctrl+Y)" ${!canRedoReport()?'disabled':''}>${ic('refresh')} Refazer</button><button type="button" class="text-tool reset-original" data-action="reset-report" title="Restaurar o demonstrativo original, com confirmação">Restaurar original</button><span class="tool-hint">Selecione um trecho no documento para formatar. As fórmulas de cálculo não são alteradas.</span><button type="button" class="text-tool done" data-action="finish-editor">Concluir edição</button></div>`:''}<div class="doc-shell"><aside class="doc-list"><h4>Cálculos do trabalho</h4>${(it.modalities||[]).map((m,i)=>`<button class="doc-item ${i===(it.selected||0)?'selected':''}" data-action="select-modality" data-index="${i}">${ic('file')}<span>${esc(m)}</span></button>`).join('')}<button class="doc-item" data-action="choose-mode">${ic('plus')}<span>Adicionar cálculo</span></button></aside><main class="doc-wrapper">${documentPreview(it)}</main></div><div class="result-dock"><div class="dock-title">Resultado do motor: <span style="font-weight:400;color:#8e5d35">${esc(it.calcResults?.[itemMode(it)]?'última execução disponível':'clique em Calcular')}</span></div><div class="dock-buttons">${button('run-calc','Calcular agora','calculator','small orange')}${button('dock-table','Resumo','list','small '+(ui.dock==='table'?'ghost-orange':''))}${button('edit-wizard','Ver Formulário','edit','small')}${button('dock-graph','Ver Gráfico','graph','small '+(ui.dock==='graph'?'ghost-orange':''))}</div>${ui.dock==='graph'?graphDock():tableDock()}</div><div class="statusbar"><span>Arquivo: ${esc(it.sourceFile||it.title)} | ${esc(itemMode(it))}</span><span>${ui.editMode?"Modo de edição do relatório • Salvamento automático":(it.calcResults?.[itemMode(it)]?'Motor integrado • resultado disponível':'Motor integrado • aguardando cálculo')}</span></div></div>`}
+function workspace(){const it=current();if(!it){ui.route='dashboard';return dashShell()}const toolbar=[['new','Novo','file'],['run-calc','Calcular','calculator'],['choose-mode','Modalidade','plus'],['recovery','A. Backup','database'],['choose-open','Abrir','folder'],['export-json','Salvar','save'],['print','Imprimir','print'],['route-settings','Configurar','settings'],['go-home','Fechar','x']];const subbar=[['route-videos','Vídeos Demonstrativos','play'],['updates','Atualizar Tabelas','refresh'],['updates','Atualizar Software','upload']];return `${appTitle()}<div class="workspace">
+<div class="mobile-topbar">
+  <button type="button" class="burger" data-action="toggle-mobile-menu" aria-label="Abrir menu" aria-expanded="${ui.mobileMenuOpen}">☰</button>
+  <div class="title">${esc(it.title||'Novo cálculo')}</div>
+  <button type="button" class="calc-btn" data-action="run-calc">${ic('calculator')} Calcular</button>
+  <button type="button" class="more-btn" data-action="toggle-mobile-menu" aria-label="Mais ações">⋯</button>
+</div>
+<div class="mobile-scrim ${ui.mobileMenuOpen?'open':''}" data-action="close-mobile-menu"></div>
+<aside class="mobile-drawer ${ui.mobileMenuOpen?'open':''}" aria-hidden="${!ui.mobileMenuOpen}">
+  <div class="drawer-head"><div class="drawer-brand"><span class="app-icon">TC</span><span class="brand-text"><strong>Tempo Certo</strong><small>Protótipo v8</small></span></div><button type="button" class="drawer-close" data-action="close-mobile-menu" aria-label="Fechar">✕</button></div>
+  <div class="group-label">Principal</div>
+  ${[['go-dashboard','Início','home'],['new','Novo','file'],['toggle-text-editor','Editar','edit'],['edit-wizard','Histórico','list']].map(([a,l,icon])=>`<button data-action="${a}" class="${a==='toggle-text-editor'&&ui.editMode?'is-editing':''}">${ic(icon)}<span>${l}</span></button>`).join('')}
+  <div class="group-label">Ações</div>
+  ${[['run-calc','Calcular','calculator'],['choose-mode','Modalidade','plus'],['recovery','A. Backup','database'],['choose-open','Abrir','folder'],['export-json','Salvar','save'],['print','Imprimir','print']].map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}
+  <div class="group-label">Mais</div>
+  ${[['license','Exibir','info'],['updates','Atualizações','refresh'],['about','Sobre','help'],['route-help','Ajuda','help'],['route-settings','Configurações','settings'],['route-examples','Exemplos','play'],['route-tools','Extras','settings'],['go-home','Fechar','x']].map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}
+</aside>
+<div class="classic-menu">${[['go-dashboard','Início'],['new','Novo'],['toggle-text-editor','Editar'],['edit-wizard','Histórico'],['license','Exibir'],['updates','Atualizações'],['about','Sobre'],['route-help','Ajuda'],['route-settings','Configurações'],['route-examples','Exemplos'],['route-tools','Extras']].map(([a,l])=>`<button data-action="${a}" class="${a==='toggle-text-editor'&&ui.editMode?'is-editing':''}">${l}</button>`).join('')}<span class="menu-spacer"></span><button class="ribbon-toggle" type="button" data-action="toggle-ribbon" aria-controls="toolbarRibbon" aria-expanded="${!ui.ribbonCollapsed}" aria-label="${ui.ribbonCollapsed?'Mostrar faixa de opções':'Ocultar faixa de opções'}" title="${ui.ribbonCollapsed?'Mostrar faixa de opções':'Ocultar faixa de opções'}"><span class="ribbon-toggle-label">${ui.ribbonCollapsed?'Mostrar faixa':'Ocultar faixa'}</span> <span class="toggle-chevron" aria-hidden="true">${ui.ribbonCollapsed?'⌄':'⌃'}</span></button></div>${ui.ribbonCollapsed?'':`<div id="toolbarRibbon" class="ribbon">${toolbar.map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}<span class="separator"></span>${subbar.map(([a,l,icon])=>`<button data-action="${a}">${ic(icon)}<span>${l}</span></button>`).join('')}</div>`}${ui.editMode?`<div class="editor-toolbar" role="toolbar" aria-label="Formatação do relatório"><select class="font-picker" id="editorFont" aria-label="Fonte do texto"><option value="Arial" ${ui.font==='Arial'?'selected':''}>Arial</option><option value="Calibri" ${ui.font==='Calibri'?'selected':''}>Calibri</option><option value="Georgia" ${ui.font==='Georgia'?'selected':''}>Georgia</option><option value="Times New Roman" ${ui.font==='Times New Roman'?'selected':''}>Times New Roman</option></select><select id="editorSize" aria-label="Tamanho da fonte">${[8,9,10,11,12,13,14,16,18,20,24,28].map(n=>`<option value="${n}" ${n===ui.fontSize?'selected':''}>${n}px</option>`).join('')}</select><span class="edit-divider"></span><button type="button" class="text-tool strong" data-action="text-bold" title="Negrito (Ctrl+B)">N</button><button type="button" class="text-tool emphasis" data-action="text-italic" title="Itálico (Ctrl+I)">I</button><button type="button" class="text-tool underlined" data-action="text-underline" title="Sublinhado (Ctrl+U)">S</button><span class="edit-divider"></span><button type="button" class="text-tool" data-action="text-left" title="Alinhar à esquerda">${ic('list')}</button><button type="button" class="text-tool" data-action="text-center" title="Centralizar">≡</button><button type="button" class="text-tool" data-action="text-right" title="Alinhar à direita">☰</button><span class="edit-divider"></span><button type="button" id="undoEditBtn" class="text-tool undo-tool" data-action="undo-report" title="Desfazer a última edição (Ctrl+Z)" ${!canUndoReport()?'disabled':''}>${ic('back')} Desfazer</button><button type="button" id="redoEditBtn" class="text-tool undo-tool" data-action="redo-report" title="Refazer a edição desfeita (Ctrl+Y)" ${!canRedoReport()?'disabled':''}>${ic('refresh')} Refazer</button><button type="button" class="text-tool reset-original" data-action="reset-report" title="Restaurar o demonstrativo original, com confirmação">Restaurar original</button><span class="tool-hint">Selecione um trecho no documento para formatar. As fórmulas de cálculo não são alteradas.</span><button type="button" class="text-tool done" data-action="finish-editor">Concluir edição</button></div>`:''}<div class="doc-shell"><aside class="doc-list"><h4>Cálculos do trabalho</h4>${(it.modalities||[]).map((m,i)=>`<button class="doc-item ${i===(it.selected||0)?'selected':''}" data-action="select-modality" data-index="${i}">${ic('file')}<span>${esc(m)}</span></button>`).join('')}<button class="doc-item" data-action="choose-mode">${ic('plus')}<span>Adicionar cálculo</span></button></aside><main class="doc-wrapper">${documentPreview(it)}</main></div><div class="result-dock"><div class="dock-title">Resultado do motor: <span style="font-weight:400;color:#8e5d35">${esc(it.calcResults?.[itemMode(it)]?'última execução disponível':'clique em Calcular')}</span></div><div class="dock-buttons">${button('run-calc','Calcular agora','calculator','small orange')}${button('dock-table','Resumo','list','small '+(ui.dock==='table'?'ghost-orange':''))}${button('edit-wizard','Ver Formulário','edit','small')}${button('dock-graph','Ver Gráfico','graph','small '+(ui.dock==='graph'?'ghost-orange':''))}</div>${ui.dock==='graph'?graphDock():tableDock()}</div><nav class="mobile-bottom-nav" aria-label="Navegação principal">
+  <button type="button" data-action="go-dashboard">${ic('home')}<span>Início</span></button>
+  <button type="button" data-action="new">${ic('file')}<span>Novo</span></button>
+  <button type="button" data-action="toggle-text-editor">${ic('edit')}<span>Editar</span></button>
+  <button type="button" data-action="edit-wizard">${ic('list')}<span>Histórico</span></button>
+  <button type="button" data-action="toggle-mobile-menu">${ic('settings')}<span>Mais</span></button>
+</nav>
+<div class="statusbar"><span>Arquivo: ${esc(it.sourceFile||it.title)} | ${esc(itemMode(it))}</span><span>${ui.editMode?"Modo de edição do relatório • Salvamento automático":(it.calcResults?.[itemMode(it)]?'Motor integrado • resultado disponível':'Motor integrado • aguardando cálculo')}</span></div></div>`}
 function field(label,val){return `<div class="field"><strong>${esc(label)}</strong><span>${esc(val||'')}</span></div>`}
 function fmtMoney(n){const v=Number(n);if(!Number.isFinite(v))return String(n??'');return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function documentPreview(it){const c=it.client||{};const type=itemMode(it);const docStyle=it.reportStyles?.[type]||{};const isTempo=/tempo de contribuição/i.test(type);const calc=it.calcResults?.[type];let content='';if(isTempo){const lineByEmp=Object.fromEntries((calc?.lines||[]).map(l=>[l.label,l.value]));const totalTxt=calc?`${calc.totals.anos}a ${calc.totals.meses}m ${calc.totals.dias}d`:'Clique em Calcular';content=`<div class="doc-subheading">DEMONSTRATIVO DE CÁLCULO DE TEMPO DE CONTRIBUIÇÃO</div><div class="wide-table"><table class="doc-grid"><thead><tr><th>Empresa</th><th>Cargo</th><th>Início</th><th>Final</th><th>Fator</th><th>Duplicidade</th><th>Resultado</th></tr></thead><tbody>${it.jobs.map((j,i)=>{const key=j.employer||('Tempo '+(i+1));return `<tr><td>${esc(key)}</td><td>${esc(j.cargo)}</td><td class="center">${fmtDate(j.start)}</td><td class="center">${fmtDate(j.end)}</td><td class="center">${esc(j.factor||'A definir')}</td><td></td><td>${esc(lineByEmp[key]||(calc?'—':'A calcular'))}</td></tr>`}).join('')||'<tr><td colspan="7" style="text-align:center;color:#778">Nenhum vínculo informado no Histórico.</td></tr>'}<tr class="total"><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td>${esc(totalTxt)}</td></tr></tbody></table></div><div class="document-note">${calc?`Motor ${esc(calc.engineVersion)} · tabelas ${esc(calc.tablesVersionId)}`:'Use o botão Calcular para apurar o tempo com o motor integrado.'}</div><h3 class="doc-bottom-title">SIMULAÇÃO — EC 103/2019</h3><p style="text-align:center;color:#8f6a46;font-size:11px">Selecione a modalidade EC 103 e calcule para ver o resultado específico.</p>`}
@@ -510,7 +639,7 @@ function finish(){const it=current();if(!it.modalities.length){toast('Selecione 
 function finishTempoWizard(){const it=current();if(!it)return;ensureCaseDefaults(it);const idx=(it.modalities||[]).indexOf(TEMPO_MODALITY);if(idx>=0)it.selected=idx;it.title=it.client.nome?'Cálculo - '+it.client.nome:it.title;it.updatedAt=nowTime();autosave();if(hasRmiModality(it)){ui.modal=null;ui.route='workspace';render();runCalculation();openRmiWizard();toast('Tempo calculado. Continue no assistente RMI Lei 9.876.');return}ui.modal=null;ui.route='workspace';render();runCalculation()}
 function finishRmiWizard(){const it=current();if(!it)return;ensureCaseDefaults(it);if(!rmiContribPreenchida(it.rmiOptions)){toast('Preencha o Tempo de Contribuição Atual (anos, meses ou dias).');ui.rmiStep=4;render();return}const idx=(it.modalities||[]).indexOf(RMI_MODALITY);if(idx>=0)it.selected=idx;it.title=it.client.nome?'Cálculo - '+it.client.nome:it.title;it.updatedAt=nowTime();autosave();ui.modal=null;ui.route='workspace';render();runCalculation()}
 function runCalculation(){const it=current();if(!it){toast('Abra um cálculo antes.');return}if(!window.__tcEngine?.ready){toast('Motor ainda carregando… tente de novo em 1 segundo.');return}const type=itemMode(it);try{const result=window.__tcEngine.calculateItem(it,type);it.calcResults=it.calcResults||{};it.calcResults[type]=result;it.updatedAt=nowTime();if(it.editedDocs)delete it.editedDocs[type];autosave();render();toast(`Cálculo concluído: ${type}`)}catch(err){toast(String(err.message||err))}}
-function handleAction(el){const act=el.dataset.action;const it=current();switch(act){
+function handleAction(el){const act=el.dataset.action;const it=current();if(ui.mobileMenuOpen&&act!=='toggle-mobile-menu'&&act!=='close-mobile-menu'){ui.mobileMenuOpen=false;}switch(act){
 case 'toggle-text-editor':
  if(ui.editMode){saveReportText();ui.editMode=false;editorHistory=null;lastEditorRange=null;render();toast('Texto formatado e salvo junto ao trabalho.')}else{ui.editMode=true;render();startReportHistory();toast('Modo de edição ativado. Selecione um trecho do demonstrativo e use as ferramentas de formatação.');}
  break;
@@ -523,6 +652,16 @@ case 'new':create();break;
 case 'route':enterRoute(el.dataset.route);break;
 case 'go-home':enterRoute('dashboard');break;
 case 'go-dashboard':enterRoute('dashboard');break;
+case 'toggle-mobile-menu':{
+ ui.mobileMenuOpen=!ui.mobileMenuOpen;
+ render();
+ return;
+}
+case 'close-mobile-menu':{
+ ui.mobileMenuOpen=false;
+ render();
+ return;
+}
 case 'toggle-ribbon':{
  ui.ribbonCollapsed=!ui.ribbonCollapsed;
  try{localStorage.setItem('tempo-certo-ribbon-v4',ui.ribbonCollapsed?'collapsed':'expanded')}catch(e){}
