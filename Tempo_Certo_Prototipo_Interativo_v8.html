@@ -72,46 +72,39 @@ html,body{overflow-x:hidden}
 .modal-footer button{min-height:44px}
 }
 
-/* Mobile/tablet: collapsible side rail + compact topbar */
+/* Mobile/tablet: full hide/show side menu + compact topbar */
 .mobile-topbar,.mobile-drawer,.mobile-bottom-nav,.mobile-scrim,.side-rail{display:none}
 @media(max-width:920px){
 #app:has(.side-rail)>.winbar,.classic-menu,.ribbon,#app:has(.side-rail) .sidebar{display:none!important}
-#app:has(.side-rail) .mobile-topbar{margin-left:72px;width:calc(100% - 72px)}
-#app:has(.side-rail) .workspace{height:calc(100dvh - 56px);min-height:0;margin-left:72px;width:calc(100% - 72px)}
-#app:has(.side-rail) .dashboard-shell{min-height:calc(100dvh - 56px);flex-direction:column;margin-left:72px;width:calc(100% - 72px)}
+#app:has(.side-rail) .workspace{height:calc(100dvh - 56px);min-height:0}
+#app:has(.side-rail) .dashboard-shell{min-height:calc(100dvh - 56px);flex-direction:column}
 #app:has(.side-rail) .dashboard-body{padding:14px 14px 24px}
 #app:has(.side-rail) .page-head .icon-btn{display:none}
 #app:has(.side-rail) .info-grid{grid-template-columns:1fr;gap:12px}
 #app:has(.side-rail) .info-block{padding:16px}
 #app:has(.side-rail) .info-block .btn{min-height:44px;width:100%;justify-content:center;margin-top:8px}
-.side-rail{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:fixed;top:0;left:0;bottom:0;width:72px;z-index:46;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#2a2c30 0%,#1c1e21 100%);color:#fff;overflow:hidden;transition:width .22s ease,box-shadow .22s ease}
-.side-rail.open{width:min(268px,84vw);box-shadow:18px 0 48px #0007}
-.side-rail .rail-brand{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;padding:4px;min-height:52px;border-radius:14px;cursor:pointer;text-align:left}
+.side-rail{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:fixed;top:0;left:0;bottom:0;width:min(280px,86vw);z-index:46;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#2a2c30 0%,#1c1e21 100%);color:#fff;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
+.side-rail.open{transform:translateX(0);box-shadow:18px 0 48px #0007}
+.side-rail .rail-brand{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;padding:4px 4px 12px;min-height:52px;border-radius:14px;text-align:left;width:100%;border-bottom:1px solid #ffffff14;margin-bottom:4px}
 .side-rail .rail-brand .app-icon{width:44px;height:44px;font-size:18px;border-radius:12px;flex-shrink:0}
-.side-rail .rail-brand-text{display:none;flex-direction:column;min-width:0;line-height:1.15}
-.side-rail.open .rail-brand-text{display:flex}
+.side-rail .rail-brand-text{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.15}
 .side-rail .rail-brand-text strong{font-size:15px;letter-spacing:-.2px}
 .side-rail .rail-brand-text small{font-size:11px;color:#9aa3ad;font-weight:500}
+.side-rail .rail-close{border:0;background:#ffffff12;color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:18px;flex-shrink:0}
 .side-rail .rail-nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto;padding:4px 0;scrollbar-width:thin}
-.side-rail .rail-nav button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;background:transparent;color:#f3f5f7;border-radius:12px;min-height:48px;padding:10px;font-size:14px;font-weight:600;text-align:left}
-.side-rail.open .rail-nav button{justify-content:flex-start;padding:10px 12px}
+.side-rail .rail-nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;border:0;background:transparent;color:#f3f5f7;border-radius:12px;min-height:48px;padding:10px 12px;font-size:14px;font-weight:600;text-align:left}
 .side-rail .rail-nav button svg{width:22px;height:22px;color:#f5f6f8;flex-shrink:0}
 .side-rail .rail-nav button:hover{background:#ffffff14}
 .side-rail .rail-nav button.is-active,.side-rail .rail-nav button.selected,.side-rail .rail-nav button.is-editing{background:linear-gradient(115deg,#ff7b00,#ee5e00);box-shadow:0 6px 16px #ee5e0040}
 .side-rail .rail-nav button.is-active svg,.side-rail .rail-nav button.selected svg,.side-rail .rail-nav button.is-editing svg{color:#fff}
-.side-rail .rail-label{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-rail.open .rail-label{display:inline}
-.side-rail .rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
-.side-rail .rail-toggle{border:0;background:#ffffff12;color:#fff;border-radius:12px;min-height:44px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px}
-.side-rail .rail-toggle:hover{background:#ffffff22}
-.side-rail .rail-toggle-label{display:none}
-.side-rail.open .rail-toggle{justify-content:flex-start}
-.side-rail.open .rail-toggle-label{display:inline}
+.side-rail .rail-label{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mobile-topbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#121417;color:#fff;flex-shrink:0;min-height:56px;position:sticky;top:0;z-index:20;border-bottom:1px solid #2a2e34}
+.mobile-topbar .menu-btn{border:0;background:#ffffff14;color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0;font-size:20px;line-height:1}
+.mobile-topbar .menu-btn:hover,.mobile-topbar .menu-btn:active{background:#ffffff24}
 .mobile-topbar .title{flex:1;min-width:0;font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mobile-topbar .calc-btn{border:0;background:linear-gradient(115deg,#ff7b00,#ee5e00);color:#fff;border-radius:14px;min-height:44px;padding:0 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 18px #ee5e0040}
 .mobile-topbar .calc-btn svg{width:18px;height:18px;color:#fff;stroke:#fff}
-.mobile-scrim{display:block;position:fixed;inset:0;left:72px;background:#0b101866;z-index:44;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.mobile-scrim{display:block;position:fixed;inset:0;background:#0b101888;z-index:44;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .mobile-scrim.open{opacity:1;pointer-events:auto}
 .mobile-drawer,.mobile-bottom-nav{display:none!important}
 .doc-shell{padding-bottom:4px}
@@ -122,7 +115,7 @@ html,body{overflow-x:hidden}
 .result-dock .dock-buttons{flex-wrap:wrap;padding:6px 10px;gap:6px}
 .result-dock .dock-buttons [data-action="run-calc"]{display:none}
 .statusbar{display:none}
-.toast{left:calc(84px + 12px);right:12px;bottom:18px;max-width:none}
+.toast{left:12px;right:12px;bottom:18px;max-width:none}
 }
 
 @media print{body,#app{background:white!important;box-shadow:none!important}.winbar,.classic-menu,.ribbon,.formatbar,.doc-list,.result-dock,.statusbar,.sidebar,.dashboard-body,.modal-backdrop,.toast,.mobile-topbar,.mobile-drawer,.mobile-bottom-nav,.mobile-scrim,.side-rail{display:none!important}.workspace,.doc-shell,.doc-wrapper{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;overflow:visible!important;margin-left:0!important;width:auto!important}.doc-paper{font-size:11px!important;max-width:none!important}.doc-subheading{-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc-grid th,.doc-grid tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -319,7 +312,7 @@ if(ui.route==='videos'||ui.route==='help')out+=`<div class="info-grid"><div clas
 if(ui.route==='settings')out+=`<div class="info-grid"><div class="info-block"><h3>${ic('save')} Armazenamento</h3><p>${data.items.length} registros locais neste navegador. Exporte arquivos antes de limpar o histórico.</p>${button('export-json','Exportar trabalho atual','download','small')}${button('recovery','Ver backups','folder','small')}</div><div class="info-block"><h3>${ic('shield')} Licenciamento</h3><p>Área reservada para integrar a assinatura anual e a transferência de licenças entre computadores.</p>${button('show-info','Informações','info','small')}</div><div class="info-block"><h3>${ic('print')} Impressão</h3><p>O navegador pode imprimir a área central do demonstrativo ou salvar como PDF.</p>${button('print','Testar impressão','print','small')}</div><div class="info-block"><h3>${ic('monitor')} Aparência</h3><p>Paleta aprovada: branco, laranja e cinza-escuro. A área de cálculos mantém sua organização clássica.</p></div></div>`;
 return out+`<div class="demo-banner">Estes recursos são representações visuais para orientar o desenvolvimento. A integração técnica depende do programa original.</div>`}
 function dashRouteTitle(){return ({dashboard:'Início',list:'Meus cálculos',tools:'Ferramentas',tables:'Tabelas',examples:'Exemplos',videos:'Vídeos',update:'Atualização',help:'Ajuda',settings:'Configurações'})[ui.route]||'Tempo Certo'}
-function sideRail(items,title,ctaAction,ctaLabel,ctaIcon){const open=ui.mobileMenuOpen;return `<div class="mobile-scrim ${open?'open':''}" data-action="close-mobile-menu"></div><aside class="side-rail ${open?'open':''}" aria-label="Menu lateral"><button type="button" class="rail-brand" data-action="toggle-mobile-menu" aria-expanded="${open}" aria-label="${open?'Recolher menu':'Expandir menu'}"><span class="app-icon">TC</span><span class="rail-brand-text"><strong>Tempo Certo</strong><small>Protótipo v8</small></span></button><nav class="rail-nav">${items.map(([icon,l,act,extra=''])=>`<button type="button" title="${esc(l)}" data-action="${act}" ${extra} class="${(extra.includes(`data-route="${ui.route}"`)||(act==='go-dashboard'&&ui.route==='dashboard')||(act==='toggle-text-editor'&&ui.editMode))?'is-active':''}${act==='toggle-text-editor'&&ui.editMode?' is-editing':''}">${ic(icon)}<span class="rail-label">${esc(l)}</span></button>`).join('')}</nav><div class="rail-foot"><button type="button" class="rail-toggle" data-action="toggle-mobile-menu" aria-label="${open?'Recolher menu':'Expandir menu'}"><span aria-hidden="true">${open?'‹':'›'}</span><span class="rail-toggle-label">${open?'Recolher':'Expandir'}</span></button></div></aside><div class="mobile-topbar"><div class="title">${esc(title)}</div><button type="button" class="calc-btn" data-action="${ctaAction}">${ic(ctaIcon)} ${esc(ctaLabel)}</button></div>`}
+function sideRail(items,title,ctaAction,ctaLabel,ctaIcon){const open=ui.mobileMenuOpen;return `<div class="mobile-scrim ${open?'open':''}" data-action="close-mobile-menu"></div><aside id="sideRailMenu" class="side-rail ${open?'open':''}" aria-hidden="${!open}" aria-label="Menu lateral"><div class="rail-brand"><span class="app-icon">TC</span><span class="rail-brand-text"><strong>Tempo Certo</strong><small>Protótipo v8</small></span><button type="button" class="rail-close" data-action="close-mobile-menu" aria-label="Fechar menu">✕</button></div><nav class="rail-nav">${items.map(([icon,l,act,extra=''])=>`<button type="button" title="${esc(l)}" data-action="${act}" ${extra} class="${(extra.includes(`data-route="${ui.route}"`)||(act==='go-dashboard'&&ui.route==='dashboard')||(act==='toggle-text-editor'&&ui.editMode))?'is-active':''}${act==='toggle-text-editor'&&ui.editMode?' is-editing':''}">${ic(icon)}<span class="rail-label">${esc(l)}</span></button>`).join('')}</nav></aside><div class="mobile-topbar"><button type="button" class="menu-btn" data-action="toggle-mobile-menu" aria-label="${open?'Fechar menu':'Abrir menu'}" aria-expanded="${open}" aria-controls="sideRailMenu">☰</button><div class="title">${esc(title)}</div><button type="button" class="calc-btn" data-action="${ctaAction}">${ic(ctaIcon)} ${esc(ctaLabel)}</button></div>`}
 function mobileDashChrome(){const nav=[['home','Início','route','data-route="dashboard"'],['file','Meus cálculos','route','data-route="list"'],['plus','Novo cálculo','new',''],['calculator','Ferramentas','route','data-route="tools"'],['database','Tabelas','route','data-route="tables"'],['book','Exemplos','route','data-route="examples"'],['refresh','Atualização','route','data-route="update"'],['help','Ajuda','route','data-route="help"'],['settings','Configurações','route','data-route="settings"']];return sideRail(nav,dashRouteTitle(),'new','Novo','plus')}
 function dashShell(){return `${appTitle()}${mobileDashChrome()}<div class="dashboard-shell">${sideNav()}<main class="dashboard-body">${ui.route==='dashboard'?dashboard():ui.route==='list'?listPage():utilityPage()}</main></div>`}
 function workspace(){const it=current();if(!it){ui.route='dashboard';return dashShell()}const toolbar=[['new','Novo','file'],['run-calc','Calcular','calculator'],['choose-mode','Modalidade','plus'],['recovery','A. Backup','database'],['choose-open','Abrir','folder'],['export-json','Salvar','save'],['print','Imprimir','print'],['route-settings','Configurar','settings'],['go-home','Fechar','x']];const subbar=[['route-videos','Vídeos Demonstrativos','play'],['updates','Atualizar Tabelas','refresh'],['updates','Atualizar Software','upload']];const workspaceRail=[['home','Início','go-dashboard',''],['file','Novo','new',''],['edit','Editar','toggle-text-editor',''],['list','Histórico','edit-wizard',''],['calculator','Calcular','run-calc',''],['plus','Modalidade','choose-mode',''],['folder','Abrir','choose-open',''],['save','Salvar','export-json',''],['print','Imprimir','print',''],['settings','Configurações','route-settings',''],['x','Fechar','go-home','']];
