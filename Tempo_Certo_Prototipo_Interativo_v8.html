@@ -72,41 +72,41 @@ html,body{overflow-x:hidden}
 .modal-footer button{min-height:44px}
 }
 
-/* Mobile/tablet: full hide/show side menu + compact topbar */
-.mobile-topbar,.mobile-drawer,.mobile-bottom-nav,.mobile-scrim,.side-rail{display:none}
-@media(max-width:920px){
+/* Side menu ☰ (desktop + mobile): hidden by default, opens as overlay drawer */
+.mobile-drawer,.mobile-bottom-nav{display:none!important}
 #app:has(.side-rail)>.winbar,.classic-menu,.ribbon,#app:has(.side-rail) .sidebar{display:none!important}
 #app:has(.side-rail) .workspace{height:calc(100dvh - 56px);min-height:0}
 #app:has(.side-rail) .dashboard-shell{min-height:calc(100dvh - 56px);flex-direction:column}
-#app:has(.side-rail) .dashboard-body{padding:14px 14px 24px}
+#app:has(.side-rail) .dashboard-body{min-width:0;flex:1}
 #app:has(.side-rail) .page-head .icon-btn{display:none}
-#app:has(.side-rail) .info-grid{grid-template-columns:1fr;gap:12px}
-#app:has(.side-rail) .info-block{padding:16px}
-#app:has(.side-rail) .info-block .btn{min-height:44px;width:100%;justify-content:center;margin-top:8px}
-.side-rail{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:fixed;top:0;left:0;bottom:0;width:min(280px,86vw);z-index:46;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#2a2c30 0%,#1c1e21 100%);color:#fff;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
+.side-rail{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);z-index:46;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#2a2c30 0%,#1c1e21 100%);color:#fff;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
 .side-rail.open{transform:translateX(0);box-shadow:18px 0 48px #0007}
 .side-rail .rail-brand{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;padding:4px 4px 12px;min-height:52px;border-radius:14px;text-align:left;width:100%;border-bottom:1px solid #ffffff14;margin-bottom:4px}
 .side-rail .rail-brand .app-icon{width:44px;height:44px;font-size:18px;border-radius:12px;flex-shrink:0}
 .side-rail .rail-brand-text{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.15}
 .side-rail .rail-brand-text strong{font-size:15px;letter-spacing:-.2px}
 .side-rail .rail-brand-text small{font-size:11px;color:#9aa3ad;font-weight:500}
-.side-rail .rail-close{border:0;background:#ffffff12;color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:18px;flex-shrink:0}
+.side-rail .rail-close{border:0;background:#ffffff12;color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-size:18px;flex-shrink:0;cursor:pointer}
 .side-rail .rail-nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto;padding:4px 0;scrollbar-width:thin}
-.side-rail .rail-nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;border:0;background:transparent;color:#f3f5f7;border-radius:12px;min-height:48px;padding:10px 12px;font-size:14px;font-weight:600;text-align:left}
+.side-rail .rail-nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;border:0;background:transparent;color:#f3f5f7;border-radius:12px;min-height:48px;padding:10px 12px;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
 .side-rail .rail-nav button svg{width:22px;height:22px;color:#f5f6f8;flex-shrink:0}
 .side-rail .rail-nav button:hover{background:#ffffff14}
 .side-rail .rail-nav button.is-active,.side-rail .rail-nav button.selected,.side-rail .rail-nav button.is-editing{background:linear-gradient(115deg,#ff7b00,#ee5e00);box-shadow:0 6px 16px #ee5e0040}
 .side-rail .rail-nav button.is-active svg,.side-rail .rail-nav button.selected svg,.side-rail .rail-nav button.is-editing svg{color:#fff}
 .side-rail .rail-label{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mobile-topbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#121417;color:#fff;flex-shrink:0;min-height:56px;position:sticky;top:0;z-index:20;border-bottom:1px solid #2a2e34}
-.mobile-topbar .menu-btn{border:0;background:#ffffff14;color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0;font-size:20px;line-height:1}
+.mobile-topbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#121417;color:#fff;flex-shrink:0;min-height:56px;position:sticky;top:0;z-index:20;border-bottom:1px solid #2a2e34}
+.mobile-topbar .menu-btn{border:0;background:#ffffff14;color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0;font-size:20px;line-height:1;cursor:pointer}
 .mobile-topbar .menu-btn:hover,.mobile-topbar .menu-btn:active{background:#ffffff24}
 .mobile-topbar .title{flex:1;min-width:0;font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mobile-topbar .calc-btn{border:0;background:linear-gradient(115deg,#ff7b00,#ee5e00);color:#fff;border-radius:14px;min-height:44px;padding:0 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 18px #ee5e0040}
+.mobile-topbar .calc-btn{border:0;background:linear-gradient(115deg,#ff7b00,#ee5e00);color:#fff;border-radius:14px;min-height:44px;padding:0 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 18px #ee5e0040;cursor:pointer}
 .mobile-topbar .calc-btn svg{width:18px;height:18px;color:#fff;stroke:#fff}
 .mobile-scrim{display:block;position:fixed;inset:0;background:#0b101888;z-index:44;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .mobile-scrim.open{opacity:1;pointer-events:auto}
-.mobile-drawer,.mobile-bottom-nav{display:none!important}
+@media(max-width:920px){
+#app:has(.side-rail) .dashboard-body{padding:14px 14px 24px}
+#app:has(.side-rail) .info-grid{grid-template-columns:1fr;gap:12px}
+#app:has(.side-rail) .info-block{padding:16px}
+#app:has(.side-rail) .info-block .btn{min-height:44px;width:100%;justify-content:center;margin-top:8px}
 .doc-shell{padding-bottom:4px}
 .doc-list{max-height:96px;padding:4px 8px}
 .doc-list h4{margin:4px 6px}
