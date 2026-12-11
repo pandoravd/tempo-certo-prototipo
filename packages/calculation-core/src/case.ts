@@ -80,6 +80,7 @@ export interface RmiFieldInclude {
 export interface RmiOptions {
   especie: string;
   filiadoRgps1999: boolean;
+  naoExcederMedia12: boolean;
   dataFinalCalculo: string;
   aliquota: string;
   aplicarFator8595: boolean;
@@ -101,6 +102,12 @@ export interface RmiOptions {
   ec20: RmiYmd;
   desconsiderarCarencia: boolean;
   desconsiderarIdadeMinima: boolean;
+  regra80APartirDe: number;
+  usarIndice4Digitos: boolean;
+  calcularMelhorPbc: boolean;
+  melhorPbcMeses: number;
+  somarConcomitantesAoTransferir: boolean;
+  exibirHistoricoNoFormulario: boolean;
   fieldInclude: RmiFieldInclude;
 }
 
@@ -109,6 +116,7 @@ const emptyYmd = (): RmiYmd => ({ anos: 0, meses: 0, dias: 0 });
 export const DEFAULT_RMI_OPTIONS: RmiOptions = {
   especie: 'Aposentadoria por Tempo de Contribuição',
   filiadoRgps1999: false,
+  naoExcederMedia12: false,
   dataFinalCalculo: '',
   aliquota: '0,31',
   aplicarFator8595: false,
@@ -130,6 +138,12 @@ export const DEFAULT_RMI_OPTIONS: RmiOptions = {
   ec20: emptyYmd(),
   desconsiderarCarencia: false,
   desconsiderarIdadeMinima: false,
+  regra80APartirDe: 2,
+  usarIndice4Digitos: false,
+  calcularMelhorPbc: false,
+  melhorPbcMeses: 12,
+  somarConcomitantesAoTransferir: false,
+  exibirHistoricoNoFormulario: false,
   fieldInclude: {
     nome: true,
     endereco: true,
