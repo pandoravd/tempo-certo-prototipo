@@ -194,6 +194,10 @@ html,body{overflow-x:hidden}
 /* Assistente RMI Lei 9.876 */
 .rmi-modal{width:min(960px,100%)}.rmi-field-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}.rmi-field-row .chk{flex:0 0 auto;padding-bottom:10px}.rmi-field-row .input-group{flex:1}.rmi-ymd{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.rmi-ymd .input-group{width:90px}.rmi-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}.rmi-tabs button{border:0;background:transparent;padding:10px 14px;font-weight:650;color:#73808b;border-bottom:2px solid transparent}.rmi-tabs button.active{color:var(--orange-dark);border-bottom-color:var(--orange)}.rmi-side-actions{display:flex;flex-direction:column;gap:8px;min-width:180px}.rmi-calc-grid{display:grid;grid-template-columns:1fr auto;gap:16px}.rmi-hint{font-size:11px;color:#6a727d;line-height:1.4;margin-top:4px}
 @media(max-width:800px){.rmi-calc-grid{grid-template-columns:1fr}}
+
+/* Notas de lançamento (estilo launcher) */
+.release-backdrop{background:#000a}.release-modal{width:min(560px,94vw);max-height:min(78vh,720px);background:#1b1b1b;color:#f2f2f2;border:1px solid #2e2e2e;border-radius:14px;box-shadow:0 24px 80px #0008;display:flex;flex-direction:column;overflow:hidden;font-family:"Segoe UI",Inter,Arial,sans-serif}.release-modal .release-head{padding:22px 22px 8px;position:relative}.release-modal .release-head h2{margin:0;font-size:22px;font-weight:700;color:#fff}.release-modal .release-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#2a2a2a;color:#ddd;display:grid;place-items:center}.release-modal .release-close:hover{background:#383838}.release-modal .release-feedback{display:inline-block;margin-top:10px;color:#37b4f5;font-size:13px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}.release-modal .release-feedback:hover{text-decoration:underline}.release-modal .release-version{padding:4px 22px 14px;font-size:14px;color:#c9c9c9}.release-modal .release-version strong{color:#fff;font-weight:650}.release-modal .release-body{padding:4px 22px 10px;overflow:auto;flex:1}.release-timeline{position:relative;margin:0;padding:0 0 8px 0;list-style:none}.release-timeline::before{content:"";position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:#3a3a3a}.release-item{display:grid;grid-template-columns:84px 28px 1fr;gap:8px;align-items:start;margin:0 0 16px}.release-tag{justify-self:end;font-size:11px;font-weight:650;padding:4px 9px;border-radius:999px;line-height:1.2;white-space:nowrap}.release-tag.update{background:#4b3d8f;color:#efeaff}.release-tag.fix{background:#8a6d2b;color:#fff4d8}.release-dot{width:12px;height:12px;border-radius:50%;margin:6px auto 0;position:relative;z-index:1;box-shadow:0 0 0 3px #1b1b1b}.release-dot.update{background:#8b7ad6}.release-dot.fix{background:#d4a84b}.release-text{font-size:13px;line-height:1.45;color:#e8e8e8;padding-top:2px}.release-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 18px;border-top:1px solid #2c2c2c}.release-foot label{display:flex;align-items:center;gap:8px;font-size:13px;color:#bdbdbd;cursor:pointer}.release-foot input{accent-color:#37b4f5;width:16px;height:16px}.release-foot .btn-close-release{border:0;border-radius:4px;background:#37b4f5;color:#041018;font-weight:700;padding:10px 22px;min-width:110px}.release-foot .btn-close-release:hover{filter:brightness(1.05)}
+@media(max-width:520px){.release-timeline::before{left:12px}.release-item{grid-template-columns:28px 1fr;gap:10px}.release-tag{grid-column:2;justify-self:start;margin-bottom:2px}.release-dot{grid-row:1;margin-top:4px}.release-text{grid-column:2}}
 </style>
 </head>
 <body>
@@ -207,6 +211,17 @@ html,body{overflow-x:hidden}
 (() => {
 'use strict';
 const KEY='tempo_certo_prototipo_v2';
+const APP_VERSION='0.3.0';
+const APP_VERSION_DATE='11 de dez. de 2026';
+const RELEASE_SEEN_KEY='tempo-certo-release-seen';
+const RELEASE_MUTE_KEY='tempo-certo-release-mute';
+const RELEASE_NOTES=[
+{type:'update',text:'Assistente RMI Lei 9.876 com 8 etapas para Auxílio Doença: dados, espécie, art. 29 § 10, opções, sobrevida, tempos, arredondamentos e salários.'},
+{type:'update',text:'Ações Repetir salário, Repetir teto, Repetir SM e Transferir do histórico na etapa final do assistente RMI.'},
+{type:'update',text:'Clique na modalidade selecionada ou no cabeçalho do demonstrativo abre o Histórico para editar o cálculo.'},
+{type:'fix',text:'Removida a linha “Motor … · tabelas …” do demonstrativo e do resumo após o cálculo concluído.'},
+{type:'fix',text:'Navegação do assistente RMI ajustada para bloquear avanço sem tempo de contribuição atual preenchido.'}
+];
 const TYPES=[
 'Cálculo de tempo de contribuição comum e especial',
 'Cálculo ou Simulação da RMI: Lei 9.876 de 29/11/99',
@@ -522,6 +537,13 @@ function cnisApply(mode){
  autosave();ui.modal='wizard';ui.step=1;cnisPending=null;render();toast(`Importação confirmada: ${it.salaries.length} salários e ${it.jobs.length} vínculos no Histórico. Confira as etapas 1, 2 e 3.`);
 }
 
+function releaseMuted(){try{return localStorage.getItem(RELEASE_MUTE_KEY)===APP_VERSION}catch(e){return false}}
+function releaseSeen(){try{return localStorage.getItem(RELEASE_SEEN_KEY)===APP_VERSION}catch(e){return false}}
+function markReleaseSeen(){try{localStorage.setItem(RELEASE_SEEN_KEY,APP_VERSION)}catch(e){}}
+function setReleaseMute(on){try{if(on)localStorage.setItem(RELEASE_MUTE_KEY,APP_VERSION);else localStorage.removeItem(RELEASE_MUTE_KEY)}catch(e){}}
+function shouldAutoShowReleaseNotes(){return !releaseMuted()&&!releaseSeen()}
+function openReleaseNotes(force){if(!force&&!shouldAutoShowReleaseNotes())return false;ui.modal='release-notes';ui.releaseDontShow=releaseMuted();return true}
+function releaseNotesModal(){const mute=!!ui.releaseDontShow;const items=RELEASE_NOTES.map(n=>{const cls=n.type==='fix'?'fix':'update';const tag=n.type==='fix'?'Correção de bug':'Atualizar';return `<li class="release-item"><span class="release-tag ${cls}">${tag}</span><span class="release-dot ${cls}" aria-hidden="true"></span><div class="release-text">${esc(n.text)}</div></li>`}).join('');return `<div class="modal-backdrop release-backdrop" role="presentation"><div class="release-modal" role="dialog" aria-modal="true" aria-labelledby="releaseNotesTitle"><div class="release-head"><h2 id="releaseNotesTitle">Notas de lançamento</h2><button type="button" class="release-close" data-action="close-release-notes" aria-label="Fechar">✕</button><button type="button" class="release-feedback" data-action="release-feedback">Relatar um bug, solicitar um recurso ou dar uma ideia</button></div><div class="release-version">Versão <strong>${esc(APP_VERSION)}</strong> · ${esc(APP_VERSION_DATE)}</div><div class="release-body"><ul class="release-timeline">${items}</ul></div><div class="release-foot"><label><input type="checkbox" data-action="toggle-release-mute" ${mute?'checked':''}> Não mostrar novamente</label><button type="button" class="btn-close-release" data-action="close-release-notes">Fechar</button></div></div></div>`}
 function simpleModal(){const kind=ui.modal;let title='';let content='';if(kind==='choose-mode'){title='Selecionar cálculo';content=`<p class="form-intro">Escolha uma modalidade para incluir no trabalho atual.</p><div class="check-list">${TYPES.map((t,i)=>`<button class="check-option" style="background:white;text-align:left;cursor:pointer" data-action="add-modality" data-index="${i}">${ic('calculator')}<span>${esc(t)}</span></button>`).join('')}</div>`}
 else if(kind==='recovery'){title='Recuperação e backup';content=`<p class="form-intro">Cópias automáticas salvas neste navegador. Escolha um trabalho para recuperar a edição.</p><div class="table-scroll"><table><thead><tr><th>Cálculo</th><th>Alterado em</th><th>Ação</th></tr></thead><tbody>${data.items.map(it=>`<tr><td>${esc(itemTitle(it))}</td><td>${esc(it.updatedAt)}</td><td>${button('open-item','Abrir','folder','small',`data-id="${esc(it.id)}"`)}</td></tr>`).join('')}</tbody></table></div><div class="form-hint">Esta versão guarda cópias no armazenamento local do navegador. Backups em pastas do Windows exigem o aplicativo desktop.</div>`}
 else if(kind==='item-more'){const it=data.items.find(x=>x.id===ui.previewMode);title='Opções de cálculo';content=`<p>Trabalho: <strong>${esc(itemTitle(it))}</strong></p><div class="action-row">${button('open-item','Abrir cálculo','folder','small orange',`data-id="${esc(it?.id)}"`)}${button('duplicate-item','Duplicar','copy','small',`data-id="${esc(it?.id)}"`)}${button('delete-item','Excluir','trash','small',`data-id="${esc(it?.id)}"`)}</div>`}
@@ -633,7 +655,7 @@ function restoreOriginalReport(){
  autosave();render();recordReportHistory();
  toast('Demonstrativo original restaurado. Use Desfazer para recuperar a versão anterior.');
 }
-function render(){const modalHtml=ui.modal==='wizard'?editorWizard():ui.modal==='tempo-wizard'?tempoWizard():ui.modal==='rmi-wizard'?rmiWizard():ui.modal==='cnis-preview'?cnisReviewModal():ui.modal?simpleModal():'';document.querySelector('#app').innerHTML=(ui.route==='workspace'?workspace():dashShell())+modalHtml;const search=document.querySelector('#globalSearch');if(search&&ui.search&&!search.value)search.value=ui.search}
+function render(){const modalHtml=ui.modal==='wizard'?editorWizard():ui.modal==='tempo-wizard'?tempoWizard():ui.modal==='rmi-wizard'?rmiWizard():ui.modal==='cnis-preview'?cnisReviewModal():ui.modal==='release-notes'?releaseNotesModal():ui.modal?simpleModal():'';document.querySelector('#app').innerHTML=(ui.route==='workspace'?workspace():dashShell())+modalHtml;const search=document.querySelector('#globalSearch');if(search&&ui.search&&!search.value)search.value=ui.search}
 function choose(it){ui.selectedId=it.id;data.activeId=it.id;ui.route='workspace';ui.modal=null;ui.dock='table';ui.editMode=false;editorHistory=null;lastEditorRange=null;const df=it.reportStyles?.[itemMode(it)];ui.font=df?.font||'Arial';ui.fontSize=df?.size||12;persist();render()}
 function create(){const b=blank();data.items.unshift(b);choose(b);ui.step=0;ui.modal='wizard';render()}
 function download(filename,text,type){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -743,9 +765,12 @@ case 'item-more':ui.modal='item-more';ui.previewMode=el.dataset.id;render();brea
 case 'duplicate-item':{const other=data.items.find(x=>x.id===el.dataset.id);if(other){const b=JSON.parse(JSON.stringify(other));b.id=makeId();b.title=other.title+' - cópia';b.status='Em andamento';b.updatedAt=nowTime();data.items.unshift(b);autosave();choose(b);toast('Cálculo duplicado.')}break}
 case 'delete-item':{if(confirm('Excluir este trabalho do armazenamento local?')){data.items=data.items.filter(x=>x.id!==el.dataset.id);ui.modal=null;if(ui.selectedId===el.dataset.id)ui.selectedId=data.items[0]?.id;persist();render();toast('Trabalho excluído.')}break}
 case 'print':if(ui.route==='workspace'){window.print()}else{toast('Abra um cálculo para imprimir o demonstrativo.')}break;
-case 'updates':toast('Protótipo: atualização de software e tabelas ainda não conectada.');break;
-case 'updates-tables':toast('Protótipo: a atualização de tabelas ainda não está conectada.');break;
-case 'updates-software':toast('Protótipo: a atualização de software ainda não está conectada.');break;
+case 'updates':ui.modal='release-notes';ui.releaseDontShow=releaseMuted();render();break;
+case 'updates-tables':ui.modal='release-notes';ui.releaseDontShow=releaseMuted();render();toast('Notas da versão atual. Atualização real de tabelas virá depois.');break;
+case 'updates-software':ui.modal='release-notes';ui.releaseDontShow=releaseMuted();render();toast('Notas da versão atual. Atualização real de software virá depois.');break;
+case 'toggle-release-mute':ui.releaseDontShow=!!el.checked;setReleaseMute(ui.releaseDontShow);break;
+case 'close-release-notes':markReleaseSeen();if(ui.releaseDontShow)setReleaseMute(true);ui.modal=null;render();break;
+case 'release-feedback':toast('Em breve: canal para relatório de bugs e ideias.');break;
 case 'notifications':toast('Nenhuma notificação. Esta função será conectada na versão final.');break;
 case 'license':toast('Licenciamento demonstrativo. A ativação real será integrada posteriormente.');break;
 case 'about':ui.modal='about';render();break;
@@ -785,6 +810,7 @@ document.querySelector('#fileOpen').addEventListener('change',async e=>{const fi
 document.querySelector('#pdfOpen').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{await cnisImportPdf(file)}catch(err){toast('Falha ao ler CNIS: '+err.message)}});
  document.querySelector('#cnisJsonOpen').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{cnisJsonToPending(JSON.parse(await file.text()),file.name)}catch(err){toast('Importação JSON não reconhecida: '+err.message)}});
 render();
+if(shouldAutoShowReleaseNotes()){openReleaseNotes(true);render()}
 })();
 
 </script>
