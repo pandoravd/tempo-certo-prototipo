@@ -1,0 +1,195 @@
+# rmi-lei-9876-wizard Specification
+
+## Purpose
+
+Define o assistente multi-etapas da modalidade RMI Lei 9.876/99, incluindo o fluxo Auxílio Doença, da abertura após o Histórico até a etapa de salários e Finalizar.
+
+## Requirements
+
+### Requirement: Abertura após Finalizar do Histórico
+O sistema SHALL abrir o assistente RMI Lei 9.876 quando o usuário finalizar o Histórico com essa modalidade selecionada e sem o assistente de tempo pendente no mesmo fluxo.
+
+#### Scenario: Somente RMI selecionada
+- **GIVEN** um caso no Histórico com a modalidade RMI Lei 9.876 selecionada e sem a modalidade de tempo comum/especial
+- **WHEN** o usuário clica em Finalizar
+- **THEN** o sistema fecha o Histórico e exibe o assistente RMI Lei 9.876
+
+#### Scenario: Modalidade RMI ausente
+- **GIVEN** um caso no Histórico sem a modalidade RMI Lei 9.876
+- **WHEN** o usuário clica em Finalizar
+- **THEN** o sistema NÃO abre o assistente RMI Lei 9.876
+
+### Requirement: Abertura após modalidade RMI Lei 9.876
+O sistema SHALL abrir o assistente RMI Lei 9.876 quando o usuário finalizar o Histórico com essa modalidade selecionada (e sem assistente de tempo pendente no mesmo fluxo).
+
+#### Scenario: Fluxo Auxílio Doença via RMI
+- **GIVEN** um caso no Histórico com a modalidade RMI Lei 9.876 selecionada
+- **WHEN** o usuário clica em Finalizar
+- **THEN** o sistema fecha o Histórico e exibe o assistente RMI Lei 9.876
+
+### Requirement: Etapa de dados do segurado com inclusão por campo
+O sistema SHALL exibir Nome, Endereço, Complemento, NIT, Número do Benefício, APS, RG, CTPS, CPF e Observação, cada um com checkbox de inclusão, além de Ajuda e Carregar do histórico.
+
+#### Scenario: Carregar do histórico
+- **GIVEN** o assistente RMI na etapa de dados e um caso com dados do cliente
+- **WHEN** o usuário aciona Carregar do histórico
+- **THEN** os campos são preenchidos a partir dos dados do segurado já salvos no caso
+
+### Requirement: Etapa de dados do segurado
+O sistema SHALL exibir Nome, Endereço, Complemento, NIT, Número do Benefício, APS, RG, CTPS, CPF e Observação, cada um com checkbox de inclusão, além de Ajuda e Carregar do histórico.
+
+#### Scenario: Campos até Observação
+- **GIVEN** o assistente RMI na primeira etapa
+- **WHEN** o usuário visualiza a tela de dados
+- **THEN** os campos de Nome até Observação estão disponíveis com checkbox de inclusão
+
+### Requirement: Etapa de espécie, sexo e regra RGPS
+O sistema SHALL permitir escolher a espécie do benefício na lista do produto, o sexo e a flag de filiado ao RGPS a partir de 29/11/1999 (regra geral art. 29, I e II).
+
+#### Scenario: Seleção de espécie
+- **GIVEN** a etapa de espécie
+- **WHEN** o usuário escolhe uma espécie na lista
+- **THEN** o valor selecionado permanece ao avançar de etapa
+
+### Requirement: Etapa de espécie e sexo
+O sistema SHALL permitir escolher a espécie do benefício na lista do produto (incluindo Auxílio Doença) e o sexo (Masculino/Feminino) na mesma etapa.
+
+#### Scenario: Escolher Auxílio Doença
+- **GIVEN** a etapa de espécie e sexo
+- **WHEN** o usuário seleciona Auxílio Doença e um sexo
+- **THEN** os valores permanecem ao avançar de etapa
+
+### Requirement: Etapa art. 29 § 10
+O sistema SHALL exibir, em etapa própria após espécie/sexo, o checkbox “Não exceder à média simples aritmética dos últimos 12 salários-de-contribuição” (art. 29 § 10 da Lei 8.213/91).
+
+#### Scenario: Marcar limite da média dos 12
+- **GIVEN** a etapa art. 29 § 10
+- **WHEN** o usuário marca o checkbox e avança
+- **THEN** a opção permanece persistida no caso ao retornar à etapa
+
+### Requirement: Etapa de opções de cálculo
+O sistema SHALL coletar data final do cálculo, data de nascimento, alíquota, aplicação do fator 85/95 e opções sobre salários anteriores a 07/94, com abas Opções de cálculo e Opções e Simulações futuras.
+
+#### Scenario: Valores iniciais
+- **WHEN** o usuário chega à etapa de opções de cálculo sem valores prévios de alíquota e data inicial 07/94
+- **THEN** a alíquota exibe 0,31 e a data inicial para o cálculo exibe 01/07/1994
+
+### Requirement: Etapa de opções de cálculo com abas
+O sistema SHALL coletar opções de cálculo (data final, nascimento, alíquota, fator 85/95, salários anteriores a 07/94) na aba Opções de cálculo e exibir a aba Opções e Simulações futuras.
+
+#### Scenario: Alternar abas
+- **GIVEN** a etapa de opções de cálculo
+- **WHEN** o usuário seleciona a aba Opções e Simulações futuras e depois Opções de cálculo
+- **THEN** ambas as abas são alcançáveis e a aba de cálculo mantém os campos preenchidos
+
+### Requirement: Etapa de expectativa de sobrevida e preenchimentos opcionais
+O sistema SHALL permitir escolher a tabela de expectativa de sobrevida (ambos os sexos ou somente homens) e flags opcionais de não aplicar fator previdenciário, mínimo divisor, regra dos 80% maiores e índices negativos.
+
+#### Scenario: Padrão de sobrevida
+- **WHEN** o usuário chega à etapa de expectativa de sobrevida sem escolha prévia
+- **THEN** a opção de tabela para ambos os sexos está selecionada
+
+### Requirement: Etapa de expectativa de sobrevida
+O sistema SHALL permitir escolher a tabela de expectativa de sobrevida, com padrão recomendado de tabela para ambos os sexos.
+
+#### Scenario: Padrão ambos os sexos
+- **WHEN** o usuário chega à etapa de expectativa de sobrevida sem escolha prévia
+- **THEN** a opção de tabela para ambos os sexos está selecionada
+
+### Requirement: Etapa de tempos de contribuição e pedágio
+O sistema SHALL coletar tempo de contribuição atual (obrigatório), tempo de pedágio, tempo Lei 9.876/99 (com desconsiderar idade mínima) e tempo EC nº 20, cada um em anos/meses/dias.
+
+#### Scenario: Contribuição atual obrigatória
+- **GIVEN** a etapa de tempos com anos/meses/dias de contribuição atual vazios
+- **WHEN** o usuário tenta avançar ou finalizar sem preencher o tempo de contribuição atual
+- **THEN** o sistema impede o avanço e informa que o preenchimento é obrigatório
+
+### Requirement: Etapa de tempo de contribuição atual
+O sistema SHALL coletar o tempo de contribuição atual em anos/meses/dias como preenchimento obrigatório antes de concluir o assistente.
+
+#### Scenario: Bloqueio sem contribuição atual
+- **GIVEN** a etapa de tempos com contribuição atual vazia
+- **WHEN** o usuário tenta avançar ou finalizar
+- **THEN** o sistema impede o avanço e informa que o preenchimento é obrigatório
+
+### Requirement: Etapa de configurações de arredondamentos
+O sistema SHALL exibir configurações de arredondamentos (regra dos 80% maiores a partir de N contribuições e opções de melhor PBC) em etapa própria após os tempos.
+
+#### Scenario: Ajustar arredondamento
+- **GIVEN** a etapa de arredondamentos
+- **WHEN** o usuário altera o número de contribuições da regra dos 80% e avança
+- **THEN** o valor permanece ao voltar à etapa
+
+### Requirement: Etapa de salários com Repetir e Transferir
+O sistema SHALL exibir a grade de salários de contribuição com ações Repetir salário, Repetir teto, Repetir SM e Transferir do histórico, e permitir Finalizar nesta etapa.
+
+#### Scenario: Transferir do histórico
+- **GIVEN** a etapa de salários e um caso com salários no Histórico
+- **WHEN** o usuário aciona Transferir do histórico
+- **THEN** a grade passa a refletir os salários do Histórico do caso
+
+#### Scenario: Finalizar na etapa de salários
+- **GIVEN** a etapa de salários com tempo de contribuição atual já preenchido
+- **WHEN** o usuário clica em Finalizar
+- **THEN** as opções e salários ficam no caso, o workspace é exibido e o cálculo RMI Lei 9.876 é executado
+
+### Requirement: Ordem das etapas do assistente RMI
+O sistema SHALL navegar as etapas na ordem: Dados → Espécie/sexo → art. 29 § 10 → Opções de cálculo → Sobrevida → Tempos → Arredondamentos → Salários.
+
+#### Scenario: Próximo percorre a ordem
+- **GIVEN** o assistente RMI na etapa de Dados
+- **WHEN** o usuário avança com Próximo até a última etapa
+- **THEN** as etapas intermediárias aparecem na ordem Dados, Espécie, art. 29 § 10, Opções, Sobrevida, Tempos, Arredondamentos e Salários
+
+### Requirement: Navegação e conclusão do assistente RMI
+O sistema SHALL oferecer Voltar e Próximo entre etapas; ao concluir, SHALL persistir as opções no caso, abrir o workspace e executar o cálculo da modalidade RMI Lei 9.876.
+
+#### Scenario: Concluir assistente
+- **GIVEN** o assistente RMI com tempo de contribuição atual preenchido e salários do caso disponíveis quando exigidos pelo motor
+- **WHEN** o usuário conclui a última etapa
+- **THEN** as opções ficam no caso, o workspace é exibido e o cálculo RMI Lei 9.876 é executado
+
+### Requirement: Chrome externo com nome da espécie
+O sistema SHALL exibir, no assistente RMI, uma barra externa cujo título é o nome da espécie selecionada (ex.: Auxílio Doença (regra Decreto 6939/09)) e uma ação + Add disponível como stub no protótipo.
+
+#### Scenario: Título reflete Auxílio Doença Decreto 6939/09
+- **GIVEN** o assistente RMI aberto com espécie Auxílio Doença (regra Decreto 6939/09)
+- **WHEN** o usuário visualiza o cabeçalho externo
+- **THEN** o título exibido é Auxílio Doença (regra Decreto 6939/09) e a ação + Add está visível
+
+#### Scenario: Título atualiza ao mudar a espécie
+- **GIVEN** o assistente RMI na etapa de espécie
+- **WHEN** o usuário seleciona outra espécie da lista
+- **THEN** a barra externa passa a mostrar o nome da nova espécie
+
+### Requirement: Cartão interno Lei 9.876 com cabeçalho teal
+O sistema SHALL apresentar o conteúdo de cada etapa do assistente RMI em um cartão interno com cabeçalho escuro, destaque laranja e título Cálculo ou Simulação de Renda Mensal Inicial Lei 9.876 de 29/11/99, com controle de informação.
+
+#### Scenario: Cartão visível em qualquer etapa
+- **GIVEN** o assistente RMI em qualquer etapa
+- **WHEN** o usuário visualiza o corpo do assistente
+- **THEN** o cartão com o título da Lei 9.876 e cabeçalho escuro com destaque laranja está presente
+
+### Requirement: Espécie padrão Auxílio Doença Decreto 6939/09
+O sistema SHALL iniciar o assistente RMI com a espécie Auxílio Doença (regra Decreto 6939/09) quando o caso ainda não tiver espécie definida pelo usuário.
+
+#### Scenario: Abertura com espécie padrão
+- **GIVEN** um caso sem espécie RMI escolhida previamente
+- **WHEN** o assistente RMI é aberto
+- **THEN** a espécie Auxílio Doença (regra Decreto 6939/09) está selecionada
+
+### Requirement: Sequência de etapas do fluxo Auxílio Doença
+O sistema SHALL manter a ordem Dados → Espécie/sexo → art. 29 § 10 → Opções → Sobrevida → Tempos → Arredondamentos → Salários, com Voltar/Próximo e Finalizar na última etapa.
+
+#### Scenario: Percorrer até Finalizar
+- **GIVEN** o assistente RMI na primeira etapa com tempo de contribuição atual preenchido antes da conclusão
+- **WHEN** o usuário avança pelas etapas até Salários e clica em Finalizar
+- **THEN** o assistente fecha e o fluxo de cálculo do caso é acionado
+
+### Requirement: Layout clássico dos campos nas etapas
+O sistema SHALL organizar os campos de cada etapa com agrupamentos (fieldsets/legendas) e checkboxes de inclusão nos dados do segurado, alinhados às telas de referência do Auxílio Doença.
+
+#### Scenario: Dados do segurado com checkboxes
+- **GIVEN** a etapa de dados do segurado
+- **WHEN** o usuário visualiza Nome até Observação
+- **THEN** cada campo relevante possui checkbox de inclusão e os botões Ajuda e Carregar do histórico estão disponíveis
