@@ -102,3 +102,52 @@ O sistema SHALL permitir reabrir a edição do cálculo (fluxo de Histórico / a
 - **GIVEN** um caso aberto no workspace com demonstrativo visível
 - **WHEN** o usuário dá duplo clique na mesma área de cabeçalho do demonstrativo
 - **THEN** o sistema abre o mesmo fluxo de edição do cálculo
+
+### Requirement: Opções do assistente RMI Lei 9.876 no caso
+O sistema SHALL persistir no caso as opções do assistente RMI Lei 9.876, incluindo espécie, regra RGPS, datas, alíquota, fator 85/95, salários anteriores a 07/94, expectativa de sobrevida, flags opcionais e tempos (atual, pedágio, Lei 9.876/99, EC 20).
+
+#### Scenario: Round-trip das opções RMI
+- **GIVEN** um caso com opções do assistente RMI preenchidas
+- **WHEN** o usuário exporta e reimporta o caso
+- **THEN** as opções do assistente RMI são restauradas junto aos demais dados essenciais
+
+### Requirement: Flags de inclusão dos campos de identificação RMI
+O sistema SHALL persistir, por campo de identificação usado no assistente RMI, se o campo está marcado para inclusão no formulário/demonstrativo.
+
+#### Scenario: Persistência das flags de inclusão
+- **GIVEN** um caso no assistente RMI com alguns checkboxes de campo desmarcados
+- **WHEN** o usuário avança de etapa e depois reabre o assistente
+- **THEN** as flags de inclusão desmarcadas permanecem desmarcadas
+
+### Requirement: Opções estendidas do assistente RMI no caso
+O sistema SHALL persistir no caso as opções do assistente RMI referentes ao art. 29 § 10, configurações de arredondamentos e melhor PBC, além das demais opções RMI já previstas no modelo do caso.
+
+#### Scenario: Round-trip das opções estendidas
+- **GIVEN** um caso com art. 29 § 10 marcado e arredondamentos/melhor PBC preenchidos
+- **WHEN** o usuário exporta e reimporta o caso
+- **THEN** essas opções RMI são restauradas junto aos demais dados essenciais
+
+### Requirement: Espécie RMI padrão Auxílio Doença Decreto 6939/09
+O sistema SHALL gravar em `rmiOptions.especie` o valor Auxílio Doença (regra Decreto 6939/09) ao criar um caso novo ou ao garantir defaults quando a espécie ainda estiver vazia.
+
+#### Scenario: Caso novo com espécie padrão
+- **WHEN** o usuário cria um caso novo
+- **THEN** o caso persiste `rmiOptions.especie` como Auxílio Doença (regra Decreto 6939/09)
+
+#### Scenario: Default sem sobrescrever escolha do usuário
+- **GIVEN** um caso cuja espécie RMI já foi alterada pelo usuário
+- **WHEN** o sistema garante defaults do caso
+- **THEN** a espécie escolhida pelo usuário permanece inalterada
+
+### Requirement: Finalizar Histórico abre tela da modalidade
+O sistema SHALL, ao concluir o fluxo de Histórico com uma modalidade selecionada, abrir a tela roteada para essa modalidade conforme o mapa modalidade→tela.
+
+#### Scenario: Destino RMI após Finalizar
+- **GIVEN** um caso no Histórico com modalidade RMI Lei 9.876 selecionada
+- **WHEN** o usuário finaliza o Histórico
+- **THEN** o caso permanece aberto no workspace e a tela RMI roteada é apresentada
+
+#### Scenario: Destino stub sem cálculo silencioso
+- **GIVEN** um caso no Histórico com modalidade cujo destino ainda é stub
+- **WHEN** o usuário finaliza o Histórico
+- **THEN** o sistema apresenta o stub da tela de destino e não trata a modalidade como “sem fluxo”
