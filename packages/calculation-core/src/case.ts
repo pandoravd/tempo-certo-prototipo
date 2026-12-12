@@ -114,7 +114,7 @@ export interface RmiOptions {
 const emptyYmd = (): RmiYmd => ({ anos: 0, meses: 0, dias: 0 });
 
 export const DEFAULT_RMI_OPTIONS: RmiOptions = {
-  especie: 'Aposentadoria por Tempo de Contribuição',
+  especie: 'Auxílio Doença (regra Decreto 6939/09)',
   filiadoRgps1999: false,
   naoExcederMedia12: false,
   dataFinalCalculo: '',
@@ -317,24 +317,28 @@ export function importCaseJson(raw: string): CaseRecord {
     tempoOptions: parsed.tempoOptions
       ? { ...DEFAULT_TEMPO_OPTIONS, ...parsed.tempoOptions }
       : { ...DEFAULT_TEMPO_OPTIONS },
-    rmiOptions: parsed.rmiOptions
-      ? {
-          ...DEFAULT_RMI_OPTIONS,
-          ...parsed.rmiOptions,
-          contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual, ...parsed.rmiOptions.contribuicaoAtual },
-          pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio, ...parsed.rmiOptions.pedagio },
-          lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876, ...parsed.rmiOptions.lei9876 },
-          ec20: { ...DEFAULT_RMI_OPTIONS.ec20, ...parsed.rmiOptions.ec20 },
-          fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude, ...parsed.rmiOptions.fieldInclude },
-        }
-      : {
-          ...DEFAULT_RMI_OPTIONS,
-          contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual },
-          pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio },
-          lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876 },
-          ec20: { ...DEFAULT_RMI_OPTIONS.ec20 },
-          fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude },
-        },
+    rmiOptions: (() => {
+      const merged = parsed.rmiOptions
+        ? {
+            ...DEFAULT_RMI_OPTIONS,
+            ...parsed.rmiOptions,
+            contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual, ...parsed.rmiOptions.contribuicaoAtual },
+            pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio, ...parsed.rmiOptions.pedagio },
+            lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876, ...parsed.rmiOptions.lei9876 },
+            ec20: { ...DEFAULT_RMI_OPTIONS.ec20, ...parsed.rmiOptions.ec20 },
+            fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude, ...parsed.rmiOptions.fieldInclude },
+          }
+        : {
+            ...DEFAULT_RMI_OPTIONS,
+            contribuicaoAtual: { ...DEFAULT_RMI_OPTIONS.contribuicaoAtual },
+            pedagio: { ...DEFAULT_RMI_OPTIONS.pedagio },
+            lei9876: { ...DEFAULT_RMI_OPTIONS.lei9876 },
+            ec20: { ...DEFAULT_RMI_OPTIONS.ec20 },
+            fieldInclude: { ...DEFAULT_RMI_OPTIONS.fieldInclude },
+          };
+      if (!String(merged.especie || '').trim()) merged.especie = DEFAULT_RMI_OPTIONS.especie;
+      return merged;
+    })(),
     schemaVersion: parsed.schemaVersion ?? 1,
   };
 }
